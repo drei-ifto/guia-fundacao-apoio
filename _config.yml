@@ -18,7 +18,7 @@ description: >-
 #  Então baseurl = "/guia-fundacao-apoio" e url = "https://drei-ifto.github.io"
 # -------------------------------------------------------------
 baseurl: "/guia-fundacao-apoio"
-url: "https://SEU-USUARIO.github.io"
+url: "https://drei-ifto.github.io"
 
 # -------------------------------------------------------------
 #  IDENTIFICAÇÃO INSTITUCIONAL (aparece no cabeçalho e no rodapé)
@@ -37,8 +37,8 @@ ultima_revisao: "2026"
 sistemas:
   suap: https://suap.ifto.edu.br/
   sei: https://sei.ifto.edu.br/
-  sei_externo: https://sei.ifto.edu.br/site-sei/
-  email_sei: sei@ifto.edu.br
+  sei_externo: https://sei.ifto.edu.br/sei/
+  email: proex@ifto.edu.br
   portal_drei: https://portal.ifto.edu.br/ifto/reitoria/pro-reitorias/proex/relacoes-institucionais
 
 # -------------------------------------------------------------
