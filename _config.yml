@@ -1,0 +1,67 @@
+# =============================================================
+#  CONFIGURAÇÃO DO SITE
+#  Edite este arquivo para mudar título, endereços e rodapé.
+#  Depois de salvar, o GitHub Pages reconstrói o site sozinho.
+# =============================================================
+
+title: Guia de Submissão de Projetos com Fomento via Fundação de Apoio
+subtitulo: Diretoria de Relações Institucionais do IFTO
+description: >-
+  Passo a passo para submeter, instruir e formalizar projetos com fomento
+  executados por intermédio de fundação de apoio, no SUAP e no SEI do IFTO.
+
+# -------------------------------------------------------------
+#  ENDEREÇO DE PUBLICAÇÃO
+#  Se o repositório se chama "guia-fundacao-apoio" e o usuário do
+#  GitHub é "drei-ifto", o site sai em:
+#     https://drei-ifto.github.io/guia-fundacao-apoio/
+#  Então baseurl = "/guia-fundacao-apoio" e url = "https://drei-ifto.github.io"
+# -------------------------------------------------------------
+baseurl: "/guia-fundacao-apoio"
+url: "https://SEU-USUARIO.github.io"
+
+# -------------------------------------------------------------
+#  IDENTIFICAÇÃO INSTITUCIONAL (aparece no cabeçalho e no rodapé)
+# -------------------------------------------------------------
+orgao: Instituto Federal do Tocantins
+unidade: Pró-reitoria de Extensão
+setor: Diretoria de Relações Institucionais
+sigla_setor: DREI
+email_setor: relacoesinstitucionais@ifto.edu.br
+versao: "1.0"
+ultima_revisao: "2026"
+
+# -------------------------------------------------------------
+#  SISTEMAS (usados nos links do texto; altere se mudarem)
+# -------------------------------------------------------------
+sistemas:
+  suap: https://suap.ifto.edu.br/
+  sei: https://sei.ifto.edu.br/
+  sei_externo: https://sei.ifto.edu.br/site-sei/
+  email_sei: sei@ifto.edu.br
+  portal_drei: https://portal.ifto.edu.br/ifto/reitoria/pro-reitorias/proex/relacoes-institucionais
+
+# -------------------------------------------------------------
+#  TÉCNICO — não precisa mexer
+# -------------------------------------------------------------
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+permalink: pretty
+sass:
+  style: compressed
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: pagina
+
+exclude:
+  - README.md
+  - build_preview.py
+  - Gemfile
+  - Gemfile.lock
+  - vendor

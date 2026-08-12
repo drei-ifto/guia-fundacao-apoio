@@ -1,0 +1,3059 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de Submissão de Projetos com Fomento via Fundação de Apoio — prévia</title>
+<style>/* =========================================================
+   Guia DREI/IFTO — folha de estilo
+   Paleta institucional do governo federal, com verde do IFTO
+   como cor de apoio. Para trocar as cores, altere só as
+   variáveis abaixo.
+   ========================================================= */
+:root{
+  --azul:#1351b4;
+  --azul-esc:#071d41;
+  --azul-cl:#e8eefb;
+  --azul-md:#2670e8;
+  --verde:#1c7b3f;
+  --verde-cl:#e9f3ec;
+  --amarelo:#8a5b00;
+  --amarelo-cl:#fdf3dd;
+  --vermelho:#9e1717;
+  --vermelho-cl:#fdecec;
+  --tinta:#1b1b1b;
+  --tinta-2:#4a4a4a;
+  --tinta-3:#767676;
+  --fundo:#f8f8f8;
+  --branco:#fff;
+  --linha:#dcdcdc;
+  --raio:4px;
+  --lateral-larg:290px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  background:var(--fundo);color:var(--tinta);
+  font-family:"Rawline","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--azul)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pular{position:absolute;left:-999px;background:var(--azul-esc);color:#fff;padding:10px 16px;z-index:99}
+.pular:focus{left:8px;top:8px}
+
+/* ---------- topo ---------- */
+.topo{background:var(--azul-esc);color:#fff;position:sticky;top:0;z-index:30}
+.topo-int{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:12px 20px}
+.topo-txt{flex:1;min-width:0}
+.orgao{display:block;font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:#a8c0e4}
+.titulo{display:block;color:#fff;text-decoration:none;font-size:17px;font-weight:600;line-height:1.3;margin-top:2px}
+.titulo:hover{text-decoration:underline}
+.versao{font-size:12px;color:#a8c0e4;border:1px solid #37507c;border-radius:20px;padding:3px 10px;white-space:nowrap}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;padding:6px;flex-direction:column;gap:4px}
+.menu-btn span{display:block;width:22px;height:2px;background:#fff}
+
+/* ---------- estrutura ---------- */
+.corpo{max-width:1280px;margin:0 auto;display:flex;gap:0;align-items:flex-start}
+.lateral{
+  width:var(--lateral-larg);flex-shrink:0;background:var(--branco);
+  border-right:1px solid var(--linha);position:sticky;top:64px;
+  max-height:calc(100vh - 64px);overflow-y:auto;padding:16px 0 40px
+}
+.conteudo{flex:1;min-width:0;background:var(--branco);padding:24px 44px 60px;min-height:70vh}
+
+/* ---------- busca ---------- */
+.busca{padding:0 16px 14px;position:relative}
+.busca input{
+  width:100%;padding:9px 12px;font:inherit;font-size:14px;
+  border:1px solid var(--linha);border-radius:var(--raio);background:#fafafa
+}
+.busca-res{list-style:none;position:absolute;left:16px;right:16px;background:#fff;
+  border:1px solid var(--linha);border-radius:var(--raio);box-shadow:0 6px 18px rgba(0,0,0,.12);
+  max-height:320px;overflow:auto;z-index:20}
+.busca-res li a{display:block;padding:9px 12px;font-size:13.5px;text-decoration:none;color:var(--tinta);border-top:1px solid #f0f0f0}
+.busca-res li:first-child a{border-top:0}
+.busca-res li a:hover{background:var(--azul-cl)}
+.busca-res .vazio{padding:10px 12px;font-size:13.5px;color:var(--tinta-3)}
+
+/* ---------- menu ---------- */
+.nav{list-style:none;font-size:14px}
+.nav a{display:block;padding:7px 16px 7px 28px;color:var(--tinta-2);text-decoration:none;border-left:3px solid transparent}
+.nav a:hover{background:var(--azul-cl);color:var(--azul)}
+.nav a.ativo{background:var(--azul-cl);color:var(--azul);font-weight:600;border-left-color:var(--azul)}
+.nav a.raiz{padding-left:16px;font-weight:600;color:var(--tinta)}
+.grupo-tit{
+  width:100%;display:flex;justify-content:space-between;align-items:center;
+  background:none;border:0;font:inherit;font-size:14px;font-weight:600;color:var(--tinta);
+  padding:9px 16px;cursor:pointer;text-align:left
+}
+.grupo-tit:hover{background:#f2f2f2}
+.seta{width:8px;height:8px;border-right:2px solid var(--tinta-3);border-bottom:2px solid var(--tinta-3);
+  transform:rotate(45deg);transition:transform .18s;flex-shrink:0}
+.grupo-tit[aria-expanded="true"] .seta{transform:rotate(-135deg)}
+.sub{list-style:none;display:none}
+.grupo-tit[aria-expanded="true"] + .sub{display:block}
+
+/* ---------- trilha e artigo ---------- */
+.trilha{font-size:12.5px;color:var(--tinta-3);margin-bottom:16px;display:flex;gap:7px;flex-wrap:wrap}
+.trilha a{color:var(--tinta-3)}
+.artigo h1{font-size:31px;line-height:1.22;font-weight:600;margin-bottom:14px;color:var(--azul-esc)}
+.artigo h2{font-size:22px;font-weight:600;margin:34px 0 10px;color:var(--azul-esc);
+  padding-bottom:6px;border-bottom:2px solid var(--azul-cl)}
+.artigo h3{font-size:17.5px;font-weight:600;margin:26px 0 8px;color:var(--azul-esc)}
+.artigo h4{font-size:15.5px;font-weight:600;margin:20px 0 6px}
+.artigo p{margin-bottom:13px}
+.artigo ul,.artigo ol{margin:0 0 14px 22px}
+.artigo li{margin-bottom:5px}
+.artigo strong{font-weight:600}
+.chamada{font-size:18px;color:var(--tinta-2);line-height:1.55;margin-bottom:22px;
+  padding-left:16px;border-left:4px solid var(--azul)}
+.artigo code{background:#f0f0f0;padding:1px 5px;border-radius:3px;font-size:.9em;
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.artigo pre{background:#f4f4f4;border:1px solid var(--linha);border-radius:var(--raio);
+  padding:14px 16px;overflow:auto;font-size:13px;margin-bottom:16px}
+.artigo pre code{background:none;padding:0}
+.artigo hr{border:0;border-top:1px solid var(--linha);margin:28px 0}
+
+/* ---------- tabelas ---------- */
+.artigo table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:18px;
+  border:1px solid var(--linha)}
+.artigo th{background:var(--azul-esc);color:#fff;text-align:left;padding:9px 12px;font-weight:600;font-size:13px}
+.artigo td{padding:9px 12px;border-top:1px solid var(--linha);vertical-align:top}
+.artigo tbody tr:nth-child(even){background:#fafafa}
+.tabela-rolavel{overflow-x:auto}
+
+/* ---------- avisos ---------- */
+.aviso{border-left:5px solid;border-radius:var(--raio);padding:13px 16px;margin:18px 0;font-size:14.5px}
+.aviso p:last-child{margin-bottom:0}
+.aviso .rot{display:block;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.aviso-info{background:var(--azul-cl);border-color:var(--azul);color:#10305c}
+.aviso-info .rot{color:var(--azul)}
+.aviso-alerta{background:var(--amarelo-cl);border-color:var(--amarelo);color:#513500}
+.aviso-alerta .rot{color:var(--amarelo)}
+.aviso-erro{background:var(--vermelho-cl);border-color:var(--vermelho);color:#6d1010}
+.aviso-erro .rot{color:var(--vermelho)}
+.aviso-ok{background:var(--verde-cl);border-color:var(--verde);color:#15532c}
+.aviso-ok .rot{color:var(--verde)}
+
+/* ---------- trilha de etapas ---------- */
+.trilha-etapas{list-style:none;display:flex;gap:0;margin:0 0 26px;overflow-x:auto;
+  border:1px solid var(--linha);border-radius:var(--raio);background:#fafafa;padding:10px 8px}
+.trilha-etapas li{flex:1;min-width:78px}
+.trilha-etapas a{display:flex;flex-direction:column;align-items:center;gap:5px;
+  text-decoration:none;color:var(--tinta-3);padding:2px}
+.bola{width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--linha);
+  display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:var(--tinta-3)}
+.rot{font-size:10.5px;text-align:center;line-height:1.28}
+.trilha-etapas .feita .bola{background:var(--verde);border-color:var(--verde);color:#fff}
+.trilha-etapas .feita a{color:var(--verde)}
+.trilha-etapas .agora .bola{background:var(--azul);border-color:var(--azul);color:#fff}
+.trilha-etapas .agora a{color:var(--azul);font-weight:700}
+
+/* ---------- ficha ---------- */
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;
+  background:var(--linha);border:1px solid var(--linha);border-radius:var(--raio);
+  overflow:hidden;margin-bottom:24px}
+.ficha > div{background:#fff;padding:11px 14px}
+.ficha dt{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-3);margin-bottom:3px}
+.ficha dd{font-size:14.5px;font-weight:600;color:var(--tinta)}
+
+/* ---------- checklist ---------- */
+.bloco{border:1px solid var(--linha);border-radius:var(--raio);margin-bottom:20px;overflow:hidden;background:#fff}
+.bloco-cab{display:flex;align-items:center;gap:14px;background:var(--azul-esc);color:#fff;padding:12px 16px}
+.bloco-id{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--azul-esc);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0}
+.bloco-cab h3{margin:0;font-size:16px;color:#fff}
+.bloco-quem{margin:1px 0 0;font-size:12.5px;color:#a8c0e4}
+.bloco-cont{margin-left:auto;font-size:12px;color:#a8c0e4;white-space:nowrap}
+.bloco-resumo{font-size:14px;color:var(--tinta-2);padding:12px 16px;background:#fafafa;
+  border-bottom:1px solid var(--linha);margin:0}
+.docs{list-style:none;margin:0;padding:0}
+.doc{border-top:1px solid #eee;padding:12px 16px}
+.doc:first-child{border-top:0}
+.doc-critico{background:#fffbfb;border-left:4px solid var(--vermelho)}
+.doc-cab{display:flex;gap:11px;align-items:flex-start;cursor:pointer}
+.doc-cab input{margin-top:4px;width:16px;height:16px;accent-color:var(--verde);flex-shrink:0}
+.doc-nome{font-size:15px;font-weight:600;line-height:1.4}
+.doc-cab input:checked ~ .doc-nome{color:var(--tinta-3);text-decoration:line-through}
+.selo{display:inline-block;background:var(--vermelho);color:#fff;font-size:10px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:20px;vertical-align:2px;text-decoration:none}
+.doc-meta{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 0 27px}
+.meta{font-size:11.5px;background:#f0f0f0;color:var(--tinta-2);padding:2px 8px;border-radius:3px}
+.meta.base{background:var(--azul-cl);color:#10305c}
+.meta.modelo{background:#fff;border:1px dashed var(--linha);color:var(--tinta-3)}
+.meta.modelo b{color:var(--verde)}
+.doc-obs{font-size:13.5px;color:var(--tinta-2);margin:7px 0 0 27px;line-height:1.55}
+.progresso{position:sticky;top:64px;z-index:15;background:#fff;border:1px solid var(--linha);
+  border-radius:var(--raio);padding:11px 15px;margin-bottom:20px}
+.progresso-barra{height:7px;background:#eee;border-radius:4px;overflow:hidden;margin-top:7px}
+.progresso-barra div{height:100%;background:var(--verde);width:0;transition:width .25s}
+.progresso-txt{font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+.progresso button{background:none;border:0;color:var(--azul);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+
+/* ---------- passos numerados ---------- */
+.passos{list-style:none;counter-reset:passo;margin:0 0 20px}
+.passos > li{counter-increment:passo;position:relative;padding:0 0 18px 46px;border-left:2px solid var(--azul-cl);margin-left:14px}
+.passos > li:last-child{border-left-color:transparent;padding-bottom:0}
+.passos > li::before{
+  content:counter(passo);position:absolute;left:-15px;top:0;width:28px;height:28px;
+  border-radius:50%;background:var(--azul);color:#fff;display:flex;align-items:center;
+  justify-content:center;font-size:13px;font-weight:700}
+.passos > li > strong:first-child{display:block;font-size:15.5px;margin-bottom:4px;color:var(--azul-esc)}
+
+/* ---------- paginação ---------- */
+.paginacao{display:flex;justify-content:space-between;gap:14px;margin-top:44px;
+  padding-top:20px;border-top:1px solid var(--linha)}
+.pag{flex:1;max-width:48%;text-decoration:none;border:1px solid var(--linha);border-radius:var(--raio);
+  padding:11px 15px;font-size:14.5px;font-weight:600;color:var(--azul)}
+.pag:hover{border-color:var(--azul);background:var(--azul-cl)}
+.pag span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--tinta-3);font-weight:400;margin-bottom:2px}
+.pag.prox{text-align:right;margin-left:auto}
+
+/* ---------- rodapé ---------- */
+.rodape{background:var(--azul-esc);color:#c9d7ec;margin-top:0;padding:28px 20px 20px}
+.rodape-int{max-width:1280px;margin:0 auto;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;font-size:13.5px}
+.rodape strong{color:#fff}
+.rodape a{color:#a8c0e4}
+.rodape-nota{max-width:1280px;margin:20px auto 0;padding-top:14px;border-top:1px solid #24365c;
+  font-size:12.5px;color:#8fa6c8}
+
+/* ---------- responsivo ---------- */
+@media (max-width:900px){
+  .menu-btn{display:flex}
+  .lateral{position:fixed;top:60px;left:0;bottom:0;z-index:25;transform:translateX(-100%);
+    transition:transform .2s;max-height:none;box-shadow:2px 0 12px rgba(0,0,0,.2)}
+  .lateral.aberta{transform:translateX(0)}
+  .conteudo{padding:20px 18px 46px}
+  .artigo h1{font-size:25px}
+  .chamada{font-size:16px}
+  .paginacao{flex-direction:column}
+  .pag{max-width:100%}
+}
+
+/* ---------- impressão ---------- */
+@media print{
+  .topo,.lateral,.paginacao,.progresso,.trilha,.pular,.trilha-etapas{display:none}
+  body{background:#fff;font-size:11pt}
+  .conteudo{padding:0}
+  .bloco{page-break-inside:avoid}
+  .rodape{background:none;color:#000;border-top:1px solid #000}
+}
+
+.pagina{border-top:1px solid var(--linha);padding-top:30px;margin-top:34px}
+.pagina:first-child{border-top:0;margin-top:0;padding-top:0}
+.nav li.s{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--tinta-3);
+  padding:14px 16px 4px;font-weight:700}
+.selo-previa{background:var(--amarelo-cl);border:1px solid var(--amarelo);color:#513500;
+  padding:10px 15px;border-radius:4px;font-size:13.5px;margin-bottom:22px}
+</style></head><body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo"><div class="topo-int">
+<button class="menu-btn" id="menu-btn" aria-label="Abrir o menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<div class="topo-txt"><span class="orgao">Instituto Federal do Tocantins · Pró-reitoria de Extensão</span>
+<a class="titulo" href="#">Guia de Submissão de Projetos com Fomento via Fundação de Apoio</a></div>
+<div class="topo-acao"><span class="versao">prévia v1.0</span></div>
+</div></header>
+<div class="corpo">
+<aside class="lateral" id="lateral"><nav aria-label="Sumário"><ul class="nav"><li><a href="#p-">Apresentação</a></li><li class="s">Antes de começar</li><li><a href="#p-documentacao-inicio-quando-usar">Quando este guia se aplica</a></li><li><a href="#p-documentacao-inicio-atores">Quem faz o quê</a></li><li><a href="#p-documentacao-inicio-fluxo">Visão geral do fluxo</a></li><li><a href="#p-documentacao-inicio-prazos">Prazos que você precisa saber</a></li><li class="s">Passo a passo</li><li><a href="#p-documentacao-etapas-1-origem">1. Origem do fomento</a></li><li><a href="#p-documentacao-etapas-2-suap">2. Cadastro no SUAP</a></li><li><a href="#p-documentacao-etapas-3-sei">3. Abertura do processo no SEI</a></li><li><a href="#p-documentacao-etapas-4-documentos">4. Documentos de contratação</a></li><li><a href="#p-documentacao-etapas-5-controles">5. Controles obrigatórios</a></li><li><a href="#p-documentacao-etapas-6-assinatura">6. Assinatura e portarias</a></li><li><a href="#p-documentacao-etapas-7-execucao">7. Execução e prestação de contas</a></li><li class="s">Consulta rápida</li><li><a href="#p-documentacao-referencia-checklist">Checklist completo</a></li><li><a href="#p-documentacao-referencia-modelos-sei">Documentos modelo no SEI</a></li><li><a href="#p-documentacao-referencia-vri">Valor de Ressarcimento Institucional</a></li><li><a href="#p-documentacao-referencia-vedacoes">Vedações</a></li><li><a href="#p-documentacao-referencia-erros">O que trava o processo</a></li><li><a href="#p-documentacao-referencia-faq">Perguntas frequentes</a></li><li><a href="#p-documentacao-referencia-glossario">Glossário</a></li><li><a href="#p-documentacao-referencia-referencias">Referências</a></li><li><a href="#p-documentacao-referencia-como-editar">Como editar este guia</a></li></ul></nav></aside>
+<main class="conteudo" id="conteudo">
+<div class="selo-previa"><strong>Versão de leitura e impressão.</strong>
+Reúne todas as páginas do guia em um documento único, gerado a partir dos mesmos arquivos de
+conteúdo do site. Os links internos apontam para âncoras desta própria página.</div>
+<section class="pagina" id="p-"><h1>Guia de Submissão de Projetos com Fomento via Fundação de Apoio</h1>
+<p>Este guia reúne, em um único lugar, o caminho completo de um projeto que recebe
+fomento e é executado com apoio administrativo e financeiro de fundação de apoio
+no Instituto Federal do Tocantins: da confirmação do recurso até a prestação de
+contas, passando pelo cadastro no SUAP e pela instrução do processo no SEI.</p>
+<p>Ele foi escrito para quem precisa entregar, não para quem precisa estudar. Cada
+etapa traz o que fazer, quem faz, qual documento sai dali e qual dispositivo
+sustenta a exigência. Onde existe um documento modelo no SEI, o número aparece ao
+lado do item, para você copiar em vez de redigir do zero.</p>
+<div class="aviso aviso-info">
+<span class="rot">Para quem é este guia</span>
+<p>Coordenadores de projeto, direções-gerais de campus, setores financeiros e de
+contratos, e servidores da própria DREI. Se você chegou aqui com um edital ou um
+termo de execução descentralizada em mãos e não sabe por onde começar, comece pela
+página <a href="#p-documentacao-inicio-quando-usar">Quando este guia se aplica</a>.</p>
+</div>
+
+<h2>O que este guia resolve</h2>
+<p>O processo de contratação de fundação de apoio reprova por motivos repetidos e
+previsíveis: documento faltando, credenciamento vencido, equipe fora da proporção
+legal, plano de trabalho incompleto. Nenhum desses motivos é difícil de evitar.
+Eles se repetem porque a informação está espalhada entre uma lei federal, um
+decreto, uma resolução do Conselho Superior e a prática de cada campus.</p>
+<p>O guia concentra essa informação em uma sequência de sete etapas e um checklist
+dividido por responsável, para que cada pessoa saiba exatamente o que precisa
+entregar e quando.</p>
+<h2>As sete etapas</h2>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>O que acontece</th>
+<th>Quem conduz</th>
+<th>Prazo sugerido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#p-documentacao-etapas-1-origem">1. Origem do fomento</a></td>
+<td>Identificar de onde vem o recurso e confirmar que o caso exige mesmo fundação de apoio, antes de qualquer documento.</td>
+<td>Coordenador e DREI</td>
+<td>5 dias úteis</td>
+</tr>
+<tr>
+<td><a href="#p-documentacao-etapas-2-suap">2. Cadastro no SUAP</a></td>
+<td>Registrar o projeto no módulo correspondente, com equipe, metas, plano de aplicação e plano de desembolso.</td>
+<td>Coordenador do projeto</td>
+<td>10 dias úteis</td>
+</tr>
+<tr>
+<td><a href="#p-documentacao-etapas-3-sei">3. Abertura do processo no SEI</a></td>
+<td>Abrir o processo no tipo correto, juntar o checklist e definir quem instrui cada bloco de documentos.</td>
+<td>Campus contratante</td>
+<td>2 dias úteis</td>
+</tr>
+<tr>
+<td><a href="#p-documentacao-etapas-4-documentos">4. Documentos de contratação</a></td>
+<td>Reunir os cinco blocos do checklist. É a etapa mais longa e a que concentra a maior parte dos atrasos.</td>
+<td>Coordenador, Direção-Geral, setor financeiro e fundação</td>
+<td>20 dias úteis</td>
+</tr>
+<tr>
+<td><a href="#p-documentacao-etapas-5-controles">5. Controles obrigatórios</a></td>
+<td>Análise jurídica obrigatória e ratificação do projeto no Conselho Superior. Não é possível encurtar, apenas antecipar.</td>
+<td>Procuradoria Federal, CONSUP e Reitoria</td>
+<td>Prazo dos órgãos de controle</td>
+</tr>
+<tr>
+<td><a href="#p-documentacao-etapas-6-assinatura">6. Assinatura e portarias</a></td>
+<td>Assinatura, publicação, designação de coordenador e fiscal e registro no controle de vigências.</td>
+<td>Autoridade competente e setor de contratos</td>
+<td>10 dias úteis</td>
+</tr>
+<tr>
+<td><a href="#p-documentacao-etapas-7-execucao">7. Execução e prestação de contas</a></td>
+<td>Relatórios periódicos, alteração de rubricas dentro do limite legal, prestação de contas e encerramento formal.</td>
+<td>Coordenador, fiscal e fundação de apoio</td>
+<td>Toda a vigência</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Os prazos das etapas 1 a 4 e 6 são proposta de gestão da DREI e servem para medir
+onde o processo trava. Os prazos da etapa 5 pertencem aos órgãos de controle e não
+podem ser encurtados. Os prazos da etapa 7 são legais.</p>
+<h2>Como usar no dia a dia</h2>
+<p>Se você é <strong>coordenador de projeto</strong>, leia as etapas 1, 2 e 4, e trabalhe com o
+bloco A do <a href="#p-documentacao-referencia-checklist">checklist</a>.</p>
+<p>Se você é <strong>direção-geral de campus</strong>, o que lhe cabe está no bloco B e na etapa 6.</p>
+<p>Se você trabalha no <strong>setor financeiro ou de contratos</strong>, seu bloco é o C, e a
+etapa 5 mostra o que a Procuradoria vai examinar.</p>
+<p>Se você atua na <strong>DREI</strong>, o guia inteiro é seu instrumento de orientação aos campi,
+e a etapa 7 é a que a Diretoria acompanha até o encerramento.</p>
+<div class="aviso aviso-alerta">
+<span class="rot">Este guia é um documento vivo</span>
+<p>Ele é mantido em arquivos de texto simples e pode ser corrigido a qualquer momento,
+inclusive pelo navegador. Encontrou informação desatualizada, número de documento
+modelo errado ou etapa que não corresponde à prática do seu campus? A página
+<a href="#p-documentacao-referencia-como-editar">Como editar este guia</a>
+explica como corrigir em poucos minutos.</p>
+</div></section><section class="pagina" id="p-documentacao-inicio-quando-usar"><h1>Quando este guia se aplica</h1><p class="chamada">Nem todo projeto com fomento precisa de fundação de apoio. Antes de reunir qualquer documento, confirme se o seu caso é mesmo este.</p><p>O erro mais caro deste processo não é errar um documento. É reunir trinta documentos
+para um instrumento que não era o correto. A verificação abaixo leva dois minutos e
+evita semanas de retrabalho.</p>
+<h2>Teste rápido</h2>
+<p>Responda na ordem e pare na primeira resposta afirmativa.</p>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Pergunta</th>
+<th>Se a resposta for sim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Um financiador externo vai repassar recursos diretamente à conta específica da fundação de apoio?</td>
+<td>É caso deste guia, na modalidade tripartite. Exige declaração de anuência expressa do Reitor (Res. CONSUP/IFTO nº 310/2024, art. 12; Lei nº 8.958/1994, art. 1º-B).</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>A fundação de apoio vai fazer a gestão administrativa e financeira do projeto, executando compras, contratações e pagamentos?</td>
+<td>É caso deste guia. Siga da etapa 1 à etapa 7.</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>O recurso vem de outro órgão federal por descentralização de crédito, e a execução será feita com apoio da fundação?</td>
+<td>É caso deste guia. O Termo de Execução Descentralizada é a origem do fomento, tratada na etapa 1, e a contratação da fundação segue este fluxo.</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>O projeto é cooperação sem qualquer repasse financeiro entre os partícipes?</td>
+<td><strong>Não é caso deste guia.</strong> O instrumento é acordo de cooperação técnica. Procure a DREI.</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>O projeto será executado integralmente com orçamento próprio do IFTO, sem fundação de apoio?</td>
+<td><strong>Não é caso deste guia.</strong> Trata-se de execução direta, pelo fluxo ordinário de contratações do campus.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="aviso aviso-erro">
+<span class="rot">Erro clássico</span>
+<p>Município, empresa ou órgão que quer "contratar um curso" do IFTO não gera contrato
+de prestação de serviços assinado diretamente pelo Instituto. Trata-se de projeto de
+extensão com gestão administrativa e financeira por fundação de apoio, o que recai nas
+perguntas 1 ou 2. Reclassificar depois de a minuta estar pronta custa um ciclo inteiro
+de tramitação.</p>
+</div>
+
+<h2>O que precisa existir antes de começar</h2>
+<p>Quatro condições precisam estar satisfeitas. Se alguma falhar, o processo não avança,
+independentemente da qualidade dos documentos.</p>
+<ol class="passos">
+<li><strong>O projeto está alinhado ao planejamento institucional</strong>
+
+Os projetos submetem-se ao Plano de Desenvolvimento Institucional ou ao Planejamento
+Estratégico do IFTO (Res. CONSUP/IFTO nº 310/2024, art. 8º). Um projeto que não dialoga
+com o planejamento não é aprovado no colegiado, por melhor que seja.
+</li>
+<li><strong>O objeto é específico e determinado</strong>
+
+É vedada a celebração de instrumento com objeto genérico, desvinculado de projeto
+específico (art. 2º, XIII). Objeto vago é causa recorrente de devolução na Procuradoria.
+</li>
+<li><strong>A fundação de apoio está credenciada e autorizada</strong>
+
+Credenciamento vigente no MEC e no MCTI, e autorização do Conselho Superior para apoiar
+o IFTO no exercício em que o contrato será assinado (art. 1º, § 2º). Verifique isso antes
+de qualquer outra coisa: credenciamento vencido contamina a dispensa de licitação e
+derruba o processo inteiro.
+</li>
+<li><strong>Há coordenador identificado e sem pendências</strong>
+
+O coordenador precisa ser servidor do IFTO, com anuência da chefia imediata. O
+coordenador que estiver em débito quanto às obrigações do art. 53 não pode apresentar
+nem ter aprovado novo projeto até regularizar a situação (art. 53, § 1º).
+</li>
+</ol>
+<h2>Uma condição que muita gente descobre tarde</h2>
+<p>A equipe executora precisa ser composta por, no mínimo, dois terços de pessoas
+vinculadas ao IFTO, incluindo servidores docentes, técnico-administrativos, estudantes
+regulares, pesquisadores e bolsistas com vínculo formal em programas de pesquisa do
+IFTO. Participantes externos vinculados à fundação de apoio não entram no cálculo
+(art. 14).</p>
+<p>Monte a equipe já respeitando essa proporção. Refazer a composição depois de o plano de
+trabalho estar pronto significa refazer também o plano de aplicação e o plano de
+desembolso.</p></section><section class="pagina" id="p-documentacao-inicio-atores"><h1>Quem faz o quê</h1><p class="chamada">O processo trava quando ninguém sabe de quem é a vez. Esta página fixa a responsabilidade de cada ator em cada etapa.</p><h2>Os cinco blocos de responsabilidade</h2>
+<p>O checklist deste guia é dividido em cinco blocos, e cada bloco tem um dono. Essa
+divisão existe para que as pessoas trabalhem em paralelo, não em fila.</p>
+<h3>Bloco A · Coordenação do projeto</h3>
+<p><strong>Quem responde:</strong> Servidor coordenador, com apoio da coordenação de extensão ou de pesquisa do campus</p>
+<p>É o bloco que mais atrasa o processo, porque depende de conteúdo técnico que só o coordenador domina. Comece por ele, no mesmo dia em que o fomento for confirmado.</p>
+<p>São 12 documentos.</p>
+<h3>Bloco B · Direção-Geral do campus</h3>
+<p><strong>Quem responde:</strong> Diretor-Geral do campus contratante</p>
+<p>São atos de autoridade. Não dependem de conteúdo técnico, mas dependem de o bloco A estar completo. Encaminhe os quatro juntos, em um único despacho.</p>
+<p>São 6 documentos.</p>
+<h3>Bloco C · Setor financeiro e de contratos do campus</h3>
+<p><strong>Quem responde:</strong> Coordenação de administração, licitações e contratos do campus</p>
+<p>Bloco que converte o projeto em contratação formal. Só começa depois da autorização para contratação direta assinada pela Direção-Geral.</p>
+<p>São 5 documentos.</p>
+<h3>Bloco D · Fundação de apoio</h3>
+<p><strong>Quem responde:</strong> Fundação de apoio credenciada, solicitada formalmente pelo campus</p>
+<p>Solicite este bloco por ofício logo no início. É documentação externa e o tempo de resposta não está sob controle do campus.</p>
+<p>São 7 documentos.</p>
+<h3>Bloco E · Reitoria, CONSUP e Procuradoria Federal</h3>
+<p><strong>Quem responde:</strong> Reitoria do IFTO, Conselho Superior e Procuradoria Federal junto ao IFTO</p>
+<p>Etapas fora do campus. Os prazos não são controlados pelo campus, o que torna a antecipação a única variável sob seu domínio.</p>
+<p>São 4 documentos.</p>
+<div class="aviso aviso-ok">
+<span class="rot">Trabalhe em paralelo</span>
+<p>Os blocos A, B, C e D não são sequenciais entre si. O bloco D depende apenas de um
+ofício à fundação de apoio, e é o que costuma demorar mais por depender de terceiro.
+Dispare o ofício no primeiro dia, junto com o início do bloco A. Deixar o bloco D para
+o fim é o principal motivo de atraso evitável neste processo.</p>
+</div>
+
+<h2>Papéis definidos em norma</h2>
+<p>Alguns papéis não são escolha de gestão, e sim exigência normativa.</p>
+<h3>Coordenador do projeto</h3>
+<p>Servidor do IFTO designado para promover a execução direta das atividades e o controle
+técnico que atestem o cumprimento das etapas do plano de trabalho (Res. CONSUP/IFTO
+nº 310/2024, art. 52). Compete a ele, entre outras obrigações do art. 53, ordenar as
+despesas conforme o plano de trabalho, requerer alteração do plano e prorrogação em
+tempo hábil, responder pela aplicação dos recursos, atestar notas fiscais e apresentar
+relatório de atividades semestralmente ou quando solicitado.</p>
+<h3>Fiscal do contrato</h3>
+<p>Servidor público ocupante de cargo efetivo ou em comissão, designado em instrumento
+próprio e com qualificação para a função, existente de modo a garantir a segregação de
+funções (art. 54). Cabe a ele acompanhar o cumprimento de metas e resultados
+acadêmicos, assistir o coordenador quanto a falhas observadas, fiscalizar a composição
+da equipe para evitar favorecimento de cônjuges e parentes até o terceiro grau,
+fiscalizar a contratação suplementar de pessoal pela fundação de apoio e apresentar
+relatório de análise técnica atestando a regular execução (art. 55).</p>
+<div class="aviso aviso-erro">
+<span class="rot">Coordenador e fiscal não podem ser a mesma pessoa</span>
+<p>A segregação de funções é o próprio motivo de existir a figura do fiscal. Designação
+acumulada é apontamento certo em auditoria e compromete a validade da fiscalização.</p>
+</div>
+
+<h3>Direção-Geral do campus</h3>
+<p>Autoridade que aprova o Estudo Preliminar e o Projeto Básico, autoriza a contratação
+direta e designa coordenador e fiscal. É a unidade contratante quando o recurso foi
+descentralizado ao campus.</p>
+<h3>Diretoria de Relações Institucionais</h3>
+<p>Orienta a elaboração e a formalização dos instrumentos, apoia a modelagem da minuta e
+acompanha a vigência até o encerramento, nos termos do Regimento Geral do IFTO,
+art. 104, VI e VII.</p>
+<h3>Procuradoria Federal junto ao IFTO</h3>
+<p>Analisa obrigatoriamente os instrumentos jurídicos, por força do art. 53, § 4º, da Lei
+nº 14.133/2021, conforme determina o art. 7º da Resolução CONSUP/IFTO nº 310/2024.</p>
+<h3>Conselho Superior</h3>
+<p>Ratifica os projetos aprovados nos órgãos colegiados, até a implementação do Conselho de
+Ensino, Pesquisa e Extensão (art. 8º, § 1º).</p>
+<h2>Quadro de responsabilidades</h2>
+<p>R indica quem executa, A indica quem aprova, C indica quem é consultado e I indica quem
+é apenas informado.</p>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Coordenador</th>
+<th>Direção-Geral</th>
+<th>Financeiro</th>
+<th>Fundação</th>
+<th>DREI</th>
+<th>Reitoria e controles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Origem do fomento</td>
+<td>R</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>2. Cadastro no SUAP</td>
+<td>R</td>
+<td>C</td>
+<td></td>
+<td></td>
+<td>I</td>
+<td></td>
+</tr>
+<tr>
+<td>3. Abertura no SEI</td>
+<td>R</td>
+<td>A</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+<td></td>
+</tr>
+<tr>
+<td>4. Documentos</td>
+<td>R</td>
+<td>R e A</td>
+<td>R</td>
+<td>R</td>
+<td>C</td>
+<td></td>
+</tr>
+<tr>
+<td>5. Controles</td>
+<td>I</td>
+<td>I</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+<td>R e A</td>
+</tr>
+<tr>
+<td>6. Assinatura</td>
+<td>I</td>
+<td>R</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>A</td>
+</tr>
+<tr>
+<td>7. Execução</td>
+<td>R</td>
+<td>C</td>
+<td>R</td>
+<td>R</td>
+<td>R</td>
+<td>I</td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="pagina" id="p-documentacao-inicio-fluxo"><h1>Visão geral do fluxo</h1><p class="chamada">As sete etapas do processo, do fomento confirmado ao encerramento, com o produto e o prazo de cada uma.</p><ol class="trilha-etapas"><li class=""><a href="#p-documentacao-etapas-1-origem"><span class="bola">1</span><span class="rot">Origem do fomento</span></a></li><li class=""><a href="#p-documentacao-etapas-2-suap"><span class="bola">2</span><span class="rot">Cadastro no SUAP</span></a></li><li class=""><a href="#p-documentacao-etapas-3-sei"><span class="bola">3</span><span class="rot">Abertura do processo no SEI</span></a></li><li class=""><a href="#p-documentacao-etapas-4-documentos"><span class="bola">4</span><span class="rot">Documentos de contratação</span></a></li><li class=""><a href="#p-documentacao-etapas-5-controles"><span class="bola">5</span><span class="rot">Controles obrigatórios</span></a></li><li class=""><a href="#p-documentacao-etapas-6-assinatura"><span class="bola">6</span><span class="rot">Assinatura e portarias</span></a></li><li class=""><a href="#p-documentacao-etapas-7-execucao"><span class="bola">7</span><span class="rot">Execução e prestação de contas</span></a></li></ol>
+
+<h2>Onde o processo realmente trava</h2>
+<p>Antes de detalhar as etapas, vale saber onde o tempo é perdido na prática. Três pontos
+concentram a maior parte dos atrasos, e os três são antecipáveis.</p>
+<div class="aviso aviso-alerta">
+<span class="rot">Os três gargalos</span>
+<p><strong>O bloco D, da fundação de apoio.</strong> É documentação de terceiro e o campus
+não controla o tempo de resposta. Solicite por ofício no primeiro dia.</p>
+<p><strong>O calendário do Conselho Superior.</strong> A ratificação depende de pauta. Se a
+reunião do mês já passou, o projeto espera a seguinte. Consulte o calendário antes de
+prometer prazo a qualquer financiador.</p>
+<p><strong>A devolução pela Procuradoria por instrução incompleta.</strong> Um processo
+devolvido volta para o fim da fila. Vale mais esperar dois dias para completar do que
+encaminhar incompleto na esperança de ganhar tempo.</p>
+</div>
+
+<h2>As sete etapas em detalhe</h2>
+<h3>Etapa 1 · <a href="#p-documentacao-etapas-1-origem">Origem do fomento</a></h3>
+<p>Identificar de onde vem o recurso e confirmar que o caso exige mesmo fundação de apoio, antes de qualquer documento.</p>
+<dl class="ficha"><div><dt>Responsável</dt><dd>Coordenador e DREI</dd></div><div><dt>Produto desta etapa</dt><dd>Fomento confirmado e instrumento classificado</dd></div><div><dt>Prazo sugerido</dt><dd>5 dias úteis</dd></div></dl>
+
+<h3>Etapa 2 · <a href="#p-documentacao-etapas-2-suap">Cadastro no SUAP</a></h3>
+<p>Registrar o projeto no módulo correspondente, com equipe, metas, plano de aplicação e plano de desembolso.</p>
+<dl class="ficha"><div><dt>Responsável</dt><dd>Coordenador do projeto</dd></div><div><dt>Produto desta etapa</dt><dd>Projeto cadastrado e enviado no SUAP</dd></div><div><dt>Prazo sugerido</dt><dd>10 dias úteis</dd></div></dl>
+
+<h3>Etapa 3 · <a href="#p-documentacao-etapas-3-sei">Abertura do processo no SEI</a></h3>
+<p>Abrir o processo no tipo correto, juntar o checklist e definir quem instrui cada bloco de documentos.</p>
+<dl class="ficha"><div><dt>Responsável</dt><dd>Campus contratante</dd></div><div><dt>Produto desta etapa</dt><dd>Processo autuado com o checklist juntado</dd></div><div><dt>Prazo sugerido</dt><dd>2 dias úteis</dd></div></dl>
+
+<h3>Etapa 4 · <a href="#p-documentacao-etapas-4-documentos">Documentos de contratação</a></h3>
+<p>Reunir os cinco blocos do checklist. É a etapa mais longa e a que concentra a maior parte dos atrasos.</p>
+<dl class="ficha"><div><dt>Responsável</dt><dd>Coordenador, Direção-Geral, setor financeiro e fundação</dd></div><div><dt>Produto desta etapa</dt><dd>Processo integralmente instruído</dd></div><div><dt>Prazo sugerido</dt><dd>20 dias úteis</dd></div></dl>
+
+<h3>Etapa 5 · <a href="#p-documentacao-etapas-5-controles">Controles obrigatórios</a></h3>
+<p>Análise jurídica obrigatória e ratificação do projeto no Conselho Superior. Não é possível encurtar, apenas antecipar.</p>
+<dl class="ficha"><div><dt>Responsável</dt><dd>Procuradoria Federal, CONSUP e Reitoria</dd></div><div><dt>Produto desta etapa</dt><dd>Parecer jurídico e ratificação colegiada</dd></div><div><dt>Prazo sugerido</dt><dd>Prazo dos órgãos de controle</dd></div></dl>
+
+<h3>Etapa 6 · <a href="#p-documentacao-etapas-6-assinatura">Assinatura e portarias</a></h3>
+<p>Assinatura, publicação, designação de coordenador e fiscal e registro no controle de vigências.</p>
+<dl class="ficha"><div><dt>Responsável</dt><dd>Autoridade competente e setor de contratos</dd></div><div><dt>Produto desta etapa</dt><dd>Contrato assinado, publicado e equipe designada</dd></div><div><dt>Prazo sugerido</dt><dd>10 dias úteis</dd></div></dl>
+
+<h3>Etapa 7 · <a href="#p-documentacao-etapas-7-execucao">Execução e prestação de contas</a></h3>
+<p>Relatórios periódicos, alteração de rubricas dentro do limite legal, prestação de contas e encerramento formal.</p>
+<dl class="ficha"><div><dt>Responsável</dt><dd>Coordenador, fiscal e fundação de apoio</dd></div><div><dt>Produto desta etapa</dt><dd>Relatórios, prestação de contas e parecer final</dd></div><div><dt>Prazo sugerido</dt><dd>Toda a vigência</dd></div></dl>
+
+<h2>Como os dois sistemas se encaixam</h2>
+<p>O processo corre em dois sistemas ao mesmo tempo, com finalidades diferentes. Confundi-los
+é fonte recorrente de retrabalho.</p>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>SUAP</th>
+<th>SEI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Para que serve</td>
+<td>Registro acadêmico e gerencial do projeto: equipe, metas, plano de aplicação, plano de desembolso</td>
+<td>Processo administrativo formal: documentos assinados, despachos, pareceres, contrato</td>
+</tr>
+<tr>
+<td>Quem usa</td>
+<td>Coordenador e equipe, avaliadores, pró-reitorias</td>
+<td>Campus, DREI, financeiro, Procuradoria, Reitoria</td>
+</tr>
+<tr>
+<td>O que produz</td>
+<td>Projeto cadastrado e enviado, com número no sistema</td>
+<td>Processo autuado, com documentos numerados e assinados eletronicamente</td>
+</tr>
+<tr>
+<td>Endereço</td>
+<td><a href="https://suap.ifto.edu.br/">https://suap.ifto.edu.br/</a></td>
+<td><a href="https://sei.ifto.edu.br/">https://sei.ifto.edu.br/</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>O cadastro no SUAP não substitui a instrução no SEI, e o processo no SEI não dispensa o
+registro no SUAP. O projeto precisa existir nos dois, e as informações precisam ser
+idênticas nos dois. Divergência entre o valor do plano de aplicação no SUAP e o valor do
+plano de trabalho no SEI é um dos apontamentos mais frequentes.</p></section><section class="pagina" id="p-documentacao-inicio-prazos"><h1>Prazos que você precisa saber</h1><p class="chamada">Prazos legais são obrigatórios. Prazos de gestão servem para medir onde o processo trava. Esta página separa os dois.</p><h2>Prazos legais</h2>
+<p>Estes prazos decorrem de norma e o descumprimento gera consequência.</p>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th>Prazo</th>
+<th>Obrigação</th>
+<th>Quem cumpre</th>
+<th>Base</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>60 dias corridos</td>
+<td>Apresentar a prestação de contas, contados do encerramento do prazo estabelecido para a execução do projeto</td>
+<td>Fundação de apoio</td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 58</td>
+</tr>
+<tr>
+<td>120 dias corridos</td>
+<td>Emitir parecer final circunstanciado, contados do recebimento da documentação enviada pela fundação</td>
+<td>IFTO</td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 60</td>
+</tr>
+<tr>
+<td>Semestral, ou quando solicitado</td>
+<td>Apresentar relatório de atividades do projeto</td>
+<td>Coordenador</td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 53, § 3º, II</td>
+</tr>
+<tr>
+<td>Conforme o instrumento</td>
+<td>Apresentar relatórios financeiros parciais e finais</td>
+<td>Fundação de apoio</td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 51</td>
+</tr>
+<tr>
+<td>Até 20% das rubricas</td>
+<td>Limite de alteração do plano de trabalho sem prévia anuência, mediante justificativa prévia do coordenador</td>
+<td>Coordenador</td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 6º, § 4º</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="aviso aviso-alerta">
+<span class="rot">Nota sobre o prazo de 120 dias</span>
+<p>O texto publicado do art. 60 da Resolução CONSUP/IFTO nº 310/2024 apresenta erro
+material na grafia por extenso, escrevendo "120 (trinta) dias corridos". Prevalece o
+algarismo, cento e vinte dias corridos, que é o que guarda coerência com o art. 58 do
+Decreto nº 9.283/2018, ao qual o dispositivo expressamente remete.</p>
+</div>
+
+<h2>Prazos de gestão</h2>
+<p>Estes prazos são proposta desta Diretoria. Não decorrem de norma e servem para dois
+fins: dar previsibilidade a quem depende do projeto e permitir identificar em que etapa
+o processo está parado.</p>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Prazo sugerido</th>
+<th>Acumulado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Origem do fomento</td>
+<td>5 dias úteis</td>
+<td>5</td>
+</tr>
+<tr>
+<td>2. Cadastro no SUAP</td>
+<td>10 dias úteis</td>
+<td>15</td>
+</tr>
+<tr>
+<td>3. Abertura no SEI</td>
+<td>2 dias úteis</td>
+<td>17</td>
+</tr>
+<tr>
+<td>4. Documentos de contratação</td>
+<td>20 dias úteis</td>
+<td>37</td>
+</tr>
+<tr>
+<td>5. Controles obrigatórios</td>
+<td>prazo dos órgãos de controle</td>
+<td>—</td>
+</tr>
+<tr>
+<td>6. Assinatura e portarias</td>
+<td>10 dias úteis</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Somando apenas as etapas sob controle do campus, o processo leva cerca de <strong>47 dias
+úteis</strong>, aproximadamente dois meses e meio. A etapa 5 não entra nessa conta porque
+depende do calendário do Conselho Superior e da fila da Procuradoria Federal.</p>
+<div class="aviso aviso-erro">
+<span class="rot">Consequência prática para o planejamento</span>
+<p>Um projeto com fomento que precise iniciar execução em uma data determinada deve ter o
+processo aberto com pelo menos quatro meses de antecedência. Prometer prazo menor a
+financiador externo, sem checar o calendário do CONSUP, é a origem mais comum de pedido
+de prorrogação junto ao concedente.</p>
+</div>
+
+<h2>Alertas de vigência</h2>
+<p>Depois de assinado, o instrumento entra no controle de vigências da DREI, que emite
+alertas em três momentos antes do termo final.</p>
+<ul>
+<li><strong>180 dias.</strong> Primeiro alerta. Avaliação de interesse na continuidade.</li>
+<li><strong>90 dias.</strong> Cobrança de manifestação sobre prorrogação e situação dos relatórios.</li>
+<li><strong>30 dias.</strong> Alerta crítico. Decisão entre prorrogação e encerramento.</li>
+</ul>
+<p>Prorrogação requerida faltando menos de trinta dias raramente é concluída a tempo,
+porque um aditivo percorre novamente as etapas de modelagem, análise jurídica e
+assinatura.</p></section><section class="pagina" id="p-documentacao-etapas-1-origem"><h1>1. Origem do fomento</h1><p class="chamada">Antes de escrever qualquer documento, identifique de onde vem o recurso. A origem determina o que o financiador vai exigir e qual será o prazo real do processo.</p><ol class="trilha-etapas"><li class="agora"><a href="#p-documentacao-etapas-1-origem"><span class="bola">1</span><span class="rot">Origem do fomento</span></a></li><li class=""><a href="#p-documentacao-etapas-2-suap"><span class="bola">2</span><span class="rot">Cadastro no SUAP</span></a></li><li class=""><a href="#p-documentacao-etapas-3-sei"><span class="bola">3</span><span class="rot">Abertura do processo no SEI</span></a></li><li class=""><a href="#p-documentacao-etapas-4-documentos"><span class="bola">4</span><span class="rot">Documentos de contratação</span></a></li><li class=""><a href="#p-documentacao-etapas-5-controles"><span class="bola">5</span><span class="rot">Controles obrigatórios</span></a></li><li class=""><a href="#p-documentacao-etapas-6-assinatura"><span class="bola">6</span><span class="rot">Assinatura e portarias</span></a></li><li class=""><a href="#p-documentacao-etapas-7-execucao"><span class="bola">7</span><span class="rot">Execução e prestação de contas</span></a></li></ol>
+
+<dl class="ficha"><div><dt>Responsável</dt><dd>Coordenador e DREI</dd></div><div><dt>Produto desta etapa</dt><dd>Fomento confirmado e instrumento classificado</dd></div><div><dt>Prazo sugerido</dt><dd>5 dias úteis</dd></div></dl>
+
+<h2>Por que esta etapa existe</h2>
+<p>Cada origem de recurso impõe exigências próprias, formulários próprios e prazos
+próprios, e essas exigências convivem com as do IFTO sem substituí-las. Descobrir na
+etapa 4 que o concedente exige um plano de trabalho em formato específico significa
+refazer o que já estava pronto.</p>
+<h2>As quatro origens mais comuns</h2>
+<h3>Termo de Execução Descentralizada</h3>
+<p>Recurso descentralizado por outro órgão ou entidade da administração pública federal,
+com fundamento no Decreto nº 10.426/2020. O TED é o instrumento que traz o recurso; a
+contratação da fundação de apoio é um processo distinto, que corre depois e é o objeto
+deste guia.</p>
+<p>O que verificar logo no início:</p>
+<ul>
+<li>Se o crédito já foi descentralizado à unidade que vai contratar, ou se ainda está na Reitoria.</li>
+<li>Qual é o prazo de vigência do TED, porque o contrato com a fundação não pode ultrapassá-lo.</li>
+<li>Quais relatórios o órgão descentralizador exige e em que sistema, porque eles se somam aos do IFTO.</li>
+</ul>
+<h3>Edital de agência de fomento</h3>
+<p>Chamada pública de CNPq, Finep, FAPT, FNDE ou equivalente. O edital costuma trazer
+formulário próprio de plano de trabalho e regras próprias de rubricas e de prazos de
+prestação de contas.</p>
+<p>O que verificar logo no início:</p>
+<ul>
+<li>Se o edital admite a fundação de apoio como interveniente financeira e sob que condições.</li>
+<li>Se há contrapartida institucional exigida e se ela está assegurada.</li>
+<li>Qual é a data-limite de submissão, porque ela geralmente é anterior a toda a instrução interna.</li>
+</ul>
+<h3>Financiador externo com repasse direto à fundação</h3>
+<p>Empresa, município, estado ou entidade que aporta recursos diretamente na conta
+específica do projeto na fundação de apoio. É a modalidade tripartite.</p>
+<div class="aviso aviso-alerta">
+<span class="rot">Exigência específica desta modalidade</span>
+<p>O IFTO poderá autorizar a fundação de apoio a firmar instrumento jurídico com terceiros
+interessados em financiar projeto desenvolvido por seu corpo docente e discente, mediante
+declaração de anuência expressa emitida pelo Reitor, nos termos do art. 12 da Resolução
+CONSUP/IFTO nº 310/2024 e do art. 1º-B da Lei nº 8.958/1994. Sem essa declaração o
+instrumento não se sustenta.</p>
+</div>
+
+<h3>Emenda parlamentar ou transferência voluntária</h3>
+<p>Recurso que chega por convênio ou instrumento congênere. Nesse caso a origem é regida
+pelo Decreto nº 11.531/2023 e pela Portaria Conjunta MGI/MF/CGU nº 33/2023, e a
+contratação da fundação é etapa posterior.</p>
+<h2>O que fazer nesta etapa</h2>
+<ol class="passos">
+<li><strong>Reúna o documento de origem</strong>
+
+Ofício do concedente, edital publicado, termo assinado ou manifestação formal do
+financiador. Contato informal, mensagem de aplicativo ou conversa em reunião sem ata
+não constituem origem documentada e não sustentam a abertura do processo.
+</li>
+<li><strong>Aplique o teste da página anterior</strong>
+
+Confirme que o caso exige mesmo fundação de apoio. Consulte
+<a href="#p-documentacao-inicio-quando-usar">Quando este guia se aplica</a>.
+</li>
+<li><strong>Verifique a situação da fundação de apoio</strong>
+
+Credenciamento vigente no MEC e no MCTI e autorização do Conselho Superior para o
+exercício corrente. Esta verificação leva minutos e evita a perda de todo o processo.
+</li>
+<li><strong>Confirme o coordenador e a viabilidade da equipe</strong>
+
+Servidor do IFTO, com anuência da chefia imediata e sem pendências de relatório ou
+prestação de contas. Faça uma conta rápida da proporção de dois terços antes de convidar
+a equipe.
+</li>
+<li><strong>Levante o calendário real</strong>
+
+Anote a data-limite do financiador, o prazo de vigência do recurso e a próxima reunião do
+Conselho Superior. Esses três números definem se o cronograma é viável.
+</li>
+<li><strong>Comunique a DREI</strong>
+
+Um aviso de uma linha nesta etapa evita a maior parte dos problemas das etapas seguintes.
+Escreva para <a href="mailto:relacoesinstitucionais@ifto.edu.br">relacoesinstitucionais@ifto.edu.br</a>.
+</li>
+</ol>
+<div class="aviso aviso-ok">
+<span class="rot">Ação que economiza semanas</span>
+<p>Ainda nesta etapa, envie o ofício à fundação de apoio solicitando a documentação do
+bloco D do checklist. É documentação de terceiro, com tempo de resposta fora do seu
+controle, e é a que mais atrasa processos quando deixada para o fim.</p>
+</div></section><section class="pagina" id="p-documentacao-etapas-2-suap"><h1>2. Cadastro no SUAP</h1><p class="chamada">O projeto precisa existir no sistema acadêmico antes de virar processo administrativo. Este é o registro que sustenta equipe, metas e planos financeiros.</p><ol class="trilha-etapas"><li class="feita"><a href="#p-documentacao-etapas-1-origem"><span class="bola">1</span><span class="rot">Origem do fomento</span></a></li><li class="agora"><a href="#p-documentacao-etapas-2-suap"><span class="bola">2</span><span class="rot">Cadastro no SUAP</span></a></li><li class=""><a href="#p-documentacao-etapas-3-sei"><span class="bola">3</span><span class="rot">Abertura do processo no SEI</span></a></li><li class=""><a href="#p-documentacao-etapas-4-documentos"><span class="bola">4</span><span class="rot">Documentos de contratação</span></a></li><li class=""><a href="#p-documentacao-etapas-5-controles"><span class="bola">5</span><span class="rot">Controles obrigatórios</span></a></li><li class=""><a href="#p-documentacao-etapas-6-assinatura"><span class="bola">6</span><span class="rot">Assinatura e portarias</span></a></li><li class=""><a href="#p-documentacao-etapas-7-execucao"><span class="bola">7</span><span class="rot">Execução e prestação de contas</span></a></li></ol>
+
+<dl class="ficha"><div><dt>Responsável</dt><dd>Coordenador do projeto</dd></div><div><dt>Produto desta etapa</dt><dd>Projeto cadastrado e enviado no SUAP</dd></div><div><dt>Prazo sugerido</dt><dd>10 dias úteis</dd></div></dl>
+
+<h2>O que é o SUAP nesta história</h2>
+<p>O Sistema Unificado de Administração Pública é onde o projeto existe como objeto
+acadêmico: equipe, metas, atividades, público atendido e planejamento financeiro. O SEI,
+tratado na etapa seguinte, é onde o projeto existe como processo administrativo formal.
+São registros complementares e obrigatórios.</p>
+<p>Endereço de acesso: <a href="https://suap.ifto.edu.br/">https://suap.ifto.edu.br/</a>, com o usuário e a
+senha institucionais.</p>
+<div class="aviso aviso-info">
+<span class="rot">Módulo correto</span>
+<p>Projetos de extensão são cadastrados no módulo Extensão e projetos de pesquisa no módulo
+Pesquisa. O caminho de menu é <code>Extensão &gt; Projetos &gt; Submeter Projetos</code> ou
+<code>Pesquisa &gt; Projetos &gt; Submeter projetos</code>, conforme a natureza. Havendo dúvida
+sobre a classificação do projeto, resolva isso antes de cadastrar, porque migrar depois
+não é possível.</p>
+</div>
+
+<h2>Antes de abrir o sistema</h2>
+<p>Tenha em mãos, já resolvidos, os seguintes pontos. Preencher o SUAP com informação
+provisória gera divergência com o plano de trabalho do SEI, e essa divergência aparece
+na conferência final.</p>
+<ul>
+<li>Título, objetivo geral e objetivos específicos do projeto.</li>
+<li>Lista da equipe, com carga horária semanal de cada membro e vínculo como bolsista ou voluntário.</li>
+<li>Metas e atividades, com responsável e prazo de cada uma.</li>
+<li>Valores por elemento de despesa, coerentes com o que será pactuado com a fundação.</li>
+<li>Meses em que cada pagamento ocorrerá.</li>
+</ul>
+<h2>Passo a passo do cadastro</h2>
+<ol class="passos">
+<li><strong>Localize o edital ou o fluxo de cadastro</strong>
+
+Acesse a opção de submissão de projeto no menu lateral ou na página inicial após o login.
+Selecione o edital ou a chamada correspondente e use a opção de adicionar projeto.
+</li>
+<li><strong>Preencha os dados do projeto</strong>
+
+Atenção aos campos de preenchimento obrigatório. Enquanto o projeto não for enviado, o
+proponente pode continuar editando. O servidor que submete o projeto passa
+automaticamente a figurar como coordenador.
+</li>
+<li><strong>Registre a caracterização dos beneficiários</strong>
+
+Informe o público-alvo previsto a ser atendido pelo projeto. É possível inserir mais de
+um público. Este dado alimenta indicadores institucionais e é cobrado depois, na
+prestação de contas.
+</li>
+<li><strong>Monte a equipe</strong>
+
+Na aba de equipe, adicione os demais membros. O sistema pede a carga horária semanal de
+cada um e o vínculo como bolsista ou voluntário.
+
+<div class="aviso aviso-erro">
+<span class="rot">Confira a proporção aqui</span>
+<p>É neste momento que a regra dos dois terços de pessoas vinculadas ao IFTO precisa ser
+verificada, e não depois. Corrigir a composição da equipe implica refazer metas, plano de
+aplicação e plano de desembolso.</p>
+</div>
+</li>
+<li><strong>Cadastre metas e atividades</strong>
+
+Estabeleça o cronograma do projeto: as metas e atividades que atendem aos objetivos,
+atribuindo responsáveis e membros da equipe executora a cada uma, com os respectivos
+prazos.
+</li>
+<li><strong>Preencha o plano de aplicação</strong>
+
+É o resumo do valor a ser desembolsado, distribuído pelos elementos de despesa previstos.
+Os valores da memória de cálculo precisam ser idênticos aos do plano de aplicação.
+</li>
+<li><strong>Preencha o plano de desembolso</strong>
+
+Detalha os meses em que os pagamentos ocorrerão. Os dados financeiros do plano de
+aplicação e do plano de desembolso precisam estar estritamente relacionados.
+</li>
+<li><strong>Anexe os documentos</strong>
+
+Insira os anexos exigidos pelo edital ou pelo fluxo de cadastro.
+</li>
+<li><strong>Envie o projeto</strong>
+
+Confira tudo antes. Uma vez enviado, o projeto não retorna automaticamente ao proponente
+para edição.
+</li>
+</ol>
+<h2>Coerência entre SUAP e SEI</h2>
+<p>Esta é a verificação que evita o retrabalho mais frequente deste processo. Os quatro
+pares abaixo precisam bater exatamente.</p>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th>No SUAP</th>
+<th>No SEI</th>
+<th>Precisa coincidir em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plano de aplicação</td>
+<td>Plano de trabalho, discriminação dos recursos</td>
+<td>Valor total e valor por rubrica</td>
+</tr>
+<tr>
+<td>Plano de desembolso</td>
+<td>Plano de trabalho, cronograma</td>
+<td>Meses e valores de cada parcela</td>
+</tr>
+<tr>
+<td>Aba de equipe</td>
+<td>Plano de trabalho, equipe executora</td>
+<td>Nomes, função, vínculo e carga horária</td>
+</tr>
+<tr>
+<td>Metas e atividades</td>
+<td>Plano de trabalho, metas e cronograma</td>
+<td>Descrição, responsável e prazo</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="aviso aviso-alerta">
+<span class="rot">Sobre assinaturas de pessoas de fora do IFTO</span>
+<p>Se algum documento precisar de assinatura de pessoa externa, incluindo representante da
+fundação de apoio ou do financiador, o cadastro como usuário externo do SEI precisa ser
+providenciado com antecedência. O interessado acessa
+<a href="https://sei.ifto.edu.br/site-sei/">https://sei.ifto.edu.br/site-sei/</a>, baixa o Termo de
+Declaração de Concordância e Veracidade e envia a documentação para
+<a href="mailto:sei@ifto.edu.br">sei@ifto.edu.br</a>. A liberação não é
+imediata, e esse é um atraso silencioso e evitável.</p>
+</div></section><section class="pagina" id="p-documentacao-etapas-3-sei"><h1>3. Abertura do processo no SEI</h1><p class="chamada">A abertura correta do processo define quem instrui o quê. Feita às pressas, gera processo duplicado, documento no lugar errado e perda de rastreabilidade.</p><ol class="trilha-etapas"><li class="feita"><a href="#p-documentacao-etapas-1-origem"><span class="bola">1</span><span class="rot">Origem do fomento</span></a></li><li class="feita"><a href="#p-documentacao-etapas-2-suap"><span class="bola">2</span><span class="rot">Cadastro no SUAP</span></a></li><li class="agora"><a href="#p-documentacao-etapas-3-sei"><span class="bola">3</span><span class="rot">Abertura do processo no SEI</span></a></li><li class=""><a href="#p-documentacao-etapas-4-documentos"><span class="bola">4</span><span class="rot">Documentos de contratação</span></a></li><li class=""><a href="#p-documentacao-etapas-5-controles"><span class="bola">5</span><span class="rot">Controles obrigatórios</span></a></li><li class=""><a href="#p-documentacao-etapas-6-assinatura"><span class="bola">6</span><span class="rot">Assinatura e portarias</span></a></li><li class=""><a href="#p-documentacao-etapas-7-execucao"><span class="bola">7</span><span class="rot">Execução e prestação de contas</span></a></li></ol>
+
+<dl class="ficha"><div><dt>Responsável</dt><dd>Campus contratante</dd></div><div><dt>Produto desta etapa</dt><dd>Processo autuado com o checklist juntado</dd></div><div><dt>Prazo sugerido</dt><dd>2 dias úteis</dd></div></dl>
+
+<h2>O que se decide nesta etapa</h2>
+<p>Três coisas, e as três valem para todo o resto do processo: em qual processo os
+documentos vão morar, quem instrui cada bloco do checklist e qual é o prazo de retorno de
+cada um. Definidas aqui, essas três decisões evitam a situação mais comum de travamento,
+que é o processo parado porque cada setor acredita que a vez é do outro.</p>
+<h2>Passo a passo</h2>
+<ol class="passos">
+<li><strong>Verifique se já existe processo sobre o mesmo objeto</strong>
+
+Projetos com fomento costumam gerar mais de um processo: um para a origem do recurso, por
+exemplo o termo de execução descentralizada, e outro para a contratação da fundação de
+apoio. Eles são distintos e devem permanecer distintos, mas cada um precisa referenciar o
+outro no primeiro despacho.
+</li>
+<li><strong>Abra o processo no tipo correto</strong>
+
+Acesse <a href="https://sei.ifto.edu.br/">https://sei.ifto.edu.br/</a> e inicie o processo no tipo
+relativo à contratação de fundação de apoio adotado pelo IFTO. Havendo dúvida sobre o
+tipo, consulte a DREI antes de abrir, porque a alteração posterior do tipo de processo é
+trabalhosa.
+
+<div class="aviso aviso-info">
+<span class="rot">Campo a preencher com cuidado</span>
+<p>Na especificação do processo, escreva de forma que qualquer pessoa identifique o caso
+sem abrir o processo: nome do projeto, fundação de apoio, campus e origem do recurso.
+Especificação genérica como "contratação de fundação" torna a busca inútil quando houver
+vários processos simultâneos.</p>
+</div>
+</li>
+<li><strong>Junte o documento de origem</strong>
+
+Ofício do concedente, edital, termo assinado ou manifestação do financiador, conforme
+levantado na etapa 1.
+</li>
+<li><strong>Junte o checklist</strong>
+
+O checklist é o instrumento de controle do processo e deve ser o documento que orienta a
+conferência de todas as partes. Use a versão deste guia,
+disponível em <a href="#p-documentacao-referencia-checklist">Checklist completo</a>,
+ou o checklist adotado pelo setor competente da Administração quando existir.
+
+<div class="aviso aviso-alerta">
+<span class="rot">Qual checklist prevalece</span>
+<p>Nos termos do art. 63 da Resolução CONSUP/IFTO nº 310/2024, os documentos necessários
+para a solicitação de aprovação ao colegiado competente devem atender ao checklist adotado
+e repassado pelo setor competente da Administração. Havendo checklist oficial para o mesmo
+instrumento, aquele prevalece e este guia o complementa.</p>
+</div>
+</li>
+<li><strong>Emita o despacho de distribuição</strong>
+
+Um único despacho que diga, por bloco, quem instrui e até quando. Os blocos A, B, C e D
+correm em paralelo, e o despacho precisa deixar isso explícito, sob pena de os setores
+trabalharem em fila.
+</li>
+<li><strong>Solicite formalmente o bloco D</strong>
+
+Se o ofício à fundação de apoio ainda não foi enviado na etapa 1, envie agora, antes de
+qualquer outra providência.
+</li>
+</ol>
+<h2>Ordem de juntada dos documentos</h2>
+<p>O SEI numera os documentos na ordem em que são inseridos, e a Procuradoria lê nessa
+ordem. Um processo instruído fora de ordem lógica é mais lento de analisar e mais sujeito
+a devolução por dúvida.</p>
+<p>Ordem recomendada:</p>
+<ol>
+<li>Documento de origem do recurso.</li>
+<li>Checklist do processo.</li>
+<li>Despacho de distribuição.</li>
+<li>Projeto Básico de Extensão, com o conteúdo do art. 6º, I.</li>
+<li>Plano de Trabalho, com os nove elementos do art. 6º, V.</li>
+<li>Estudo Preliminar e sua aprovação.</li>
+<li>Projeto Básico de contratação e sua aprovação.</li>
+<li>Justificativas: contratação da fundação, finalidade, desnecessidade de análise de riscos e mercado.</li>
+<li>Declarações de equipe, chefias e familiares.</li>
+<li>Documentos do VRI ou a justificativa de dispensa.</li>
+<li>Documentação da fundação de apoio.</li>
+<li>Documentação de habilitação do IFTO como contratante.</li>
+<li>Autorização para contratação direta.</li>
+<li>Justificativa de dispensa de licitação e parecer de habilitação.</li>
+<li>Minuta do contrato e minutas de portaria.</li>
+<li>Encaminhamento aos controles.</li>
+</ol>
+<h2>Boas práticas que poupam tempo depois</h2>
+<ul>
+<li><strong>Nomeie os documentos de forma legível.</strong> O nome do documento no SEI é o que aparece na árvore do processo e no checklist. Nomes genéricos obrigam a abrir documento por documento.</li>
+<li><strong>Registre o número SEI de cada documento no checklist</strong> assim que ele for assinado. É esse número que a Procuradoria usa para conferir, e é ele que alimenta a coluna de modelos deste guia.</li>
+<li><strong>Não junte rascunho.</strong> Documento em elaboração fica como minuta até estar pronto. Rascunho juntado e depois cancelado polui a árvore e confunde a análise.</li>
+<li><strong>Confira as datas de validade das certidões</strong> antes de encaminhar. Certidão que vence durante a análise obriga a nova juntada e a novo encaminhamento.</li>
+</ul></section><section class="pagina" id="p-documentacao-etapas-4-documentos"><h1>4. Documentos de contratação</h1><p class="chamada">A etapa mais longa e a que concentra os atrasos. Cinco blocos de documentos, com donos diferentes, que devem ser produzidos em paralelo.</p><ol class="trilha-etapas"><li class="feita"><a href="#p-documentacao-etapas-1-origem"><span class="bola">1</span><span class="rot">Origem do fomento</span></a></li><li class="feita"><a href="#p-documentacao-etapas-2-suap"><span class="bola">2</span><span class="rot">Cadastro no SUAP</span></a></li><li class="feita"><a href="#p-documentacao-etapas-3-sei"><span class="bola">3</span><span class="rot">Abertura do processo no SEI</span></a></li><li class="agora"><a href="#p-documentacao-etapas-4-documentos"><span class="bola">4</span><span class="rot">Documentos de contratação</span></a></li><li class=""><a href="#p-documentacao-etapas-5-controles"><span class="bola">5</span><span class="rot">Controles obrigatórios</span></a></li><li class=""><a href="#p-documentacao-etapas-6-assinatura"><span class="bola">6</span><span class="rot">Assinatura e portarias</span></a></li><li class=""><a href="#p-documentacao-etapas-7-execucao"><span class="bola">7</span><span class="rot">Execução e prestação de contas</span></a></li></ol>
+
+<dl class="ficha"><div><dt>Responsável</dt><dd>Coordenador, Direção-Geral, setor financeiro e fundação</dd></div><div><dt>Produto desta etapa</dt><dd>Processo integralmente instruído</dd></div><div><dt>Prazo sugerido</dt><dd>20 dias úteis</dd></div></dl>
+
+<h2>Como atravessar esta etapa em vinte dias</h2>
+<p>Os cinco blocos não são sequenciais entre si. A única dependência real é que o bloco B
+precisa do bloco A pronto para aprovar, e o bloco C precisa da autorização do bloco B para
+instruir a dispensa. Os blocos A e D podem, e devem, começar no mesmo dia.</p>
+<div class="aviso aviso-ok">
+<span class="rot">Sequência recomendada</span>
+<p><strong>Dia 1.</strong> Ofício à fundação de apoio, iniciando o bloco D. Início do bloco A.<br>
+<strong>Dias 1 a 12.</strong> Bloco A, pelo coordenador.<br>
+<strong>Dias 13 a 15.</strong> Bloco B, pela Direção-Geral, em despacho único.<br>
+<strong>Dias 16 a 20.</strong> Bloco C, pelo setor financeiro, com o bloco D já recebido.<br>
+<strong>Dia 20.</strong> Conferência final e encaminhamento aos controles.</p>
+</div>
+
+<h2>O plano de trabalho e seus nove elementos</h2>
+<p>Este é o documento que mais volta para correção. A Resolução CONSUP/IFTO nº 310/2024, no
+art. 6º, V, exige que o plano de trabalho contenha todos os elementos abaixo. Falta de
+qualquer um devolve o processo.</p>
+<ol>
+<li>Objeto, descrito de forma específica e determinada.</li>
+<li>Prazo determinado de execução.</li>
+<li>Metas e indicadores.</li>
+<li>Resultados esperados.</li>
+<li>Identificação do coordenador e da equipe executora, com nome, função, vínculo e carga horária.</li>
+<li>Cronograma de execução.</li>
+<li>Discriminação de eventuais bolsas ou retribuições pecuniárias.</li>
+<li>Discriminação dos recursos envolvidos, com repartição de receitas e despesas.</li>
+<li>Discriminação dos ressarcimentos pertinentes.</li>
+</ol>
+<p>Além do plano de trabalho, o instrumento deve conter clara descrição do projeto,
+obrigações e responsabilidades de cada parte e as definições quanto à propriedade
+intelectual e à destinação de royalties, quando couber, nos termos dos incisos I a IV do
+mesmo artigo.</p>
+<h2>Limites financeiros a observar</h2>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Limite</th>
+<th>Base</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ressarcimento de custos operacionais à fundação de apoio</td>
+<td>Efetivamente demonstrados, com base em metodologia própria, não superior a 15% do instrumento pactuado</td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 44</td>
+</tr>
+<tr>
+<td>Soma de remuneração, gratificações e bolsas do servidor</td>
+<td>Não pode exceder o maior valor mensal recebido por servidor público federal</td>
+<td>Art. 31; CF, art. 37, XI</td>
+</tr>
+<tr>
+<td>Bolsa por convênio ou contrato com fundação de apoio</td>
+<td>Não pode exceder 100% da remuneração do servidor</td>
+<td>Art. 32</td>
+</tr>
+<tr>
+<td>Bolsa ao coordenador do projeto</td>
+<td>Pode ser acrescida de até 100%, considerada a complexidade, observado o teto do art. 31</td>
+<td>Art. 33</td>
+</tr>
+<tr>
+<td>Retribuição pecuniária a docente</td>
+<td>Até 8 horas semanais ou 416 horas anuais</td>
+<td>Art. 39</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>Os cinco blocos</h2>
+<p>Marque os itens conforme forem sendo juntados ao processo. A marcação vale apenas como
+conferência em tela e não fica salva ao fechar a página; o registro formal é o SEI.</p>
+<div class="progresso">
+  <div class="progresso-txt"><span id="prog-txt">0 documentos</span><button id="prog-limpar" type="button">Limpar marcações</button></div>
+  <div class="progresso-barra"><div id="prog-barra"></div></div>
+</div>
+
+<section class="bloco"><div class="bloco-cab"><span class="bloco-id">A</span><div><h3>Coordenação do projeto</h3><p class="bloco-quem">Servidor coordenador, com apoio da coordenação de extensão ou de pesquisa do campus</p></div><span class="bloco-cont">12 itens</span></div>
+<p class="bloco-resumo">É o bloco que mais atrasa o processo, porque depende de conteúdo técnico que só o coordenador domina. Comece por ele, no mesmo dia em que o fomento for confirmado.</p>
+<ol class="docs">
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Projeto Básico de Extensão <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 6º, I</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Clara descrição do projeto de ensino, pesquisa, extensão, desenvolvimento institucional, científico e tecnológico ou de estímulo à inovação a ser realizado. Não confunda com o Projeto Básico de contratação da fundação, que é outro documento e trata da contratação, não do objeto acadêmico.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Plano de Trabalho <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 6º, V</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Precisa conter os nove elementos do inciso V. Falta de qualquer um deles devolve o processo. A lista está na página da Etapa 4.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Estudo Preliminar</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 18, § 1º</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Demonstra a necessidade da contratação e a solução escolhida. Elabore antes do Projeto Básico de contratação, porque este se apoia naquele.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Projeto Básico de contratação de fundação de apoio</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 6º, XXV</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Descreve o que a fundação de apoio vai executar, com prazos, valores e forma de medição. É o documento que a Procuradoria lê primeiro.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Justificativa para contratação da fundação de apoio</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 8.958/1994, art. 1º; Res. CONSUP/IFTO nº 310/2024, art. 4º</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Explique por que o apoio da fundação é indispensável para a execução deste projeto específico. Justificativa genérica é motivo recorrente de devolução.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Declaração de finalidade de contratação da fundação de apoio</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 8.958/1994, art. 1º</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Declara que o objeto se enquadra nas finalidades legais de apoio a projetos de ensino, pesquisa, extensão, desenvolvimento institucional, científico e tecnológico ou estímulo à inovação.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Justificativa da desnecessidade de análise de riscos</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 18, X</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Cabível quando a contratação não apresenta risco relevante. Se houver risco relevante, o correto é elaborar a análise, não justificar a dispensa.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Justificativa de mercado</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 23; Res. CONSUP/IFTO nº 310/2024, art. 64</span>
+<span class="meta">Coordenador do projeto, com apoio do setor financeiro</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Realizar, sempre que possível, pesquisa de preços de mercado ou utilizar preços de referência. Registre no processo a metodologia usada.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Declaração de composição da equipe executora <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 14</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Comprove que ao menos dois terços da equipe são pessoas vinculadas ao IFTO, sem contar os participantes externos vinculados à fundação de apoio. Este é um dos primeiros pontos verificados em auditoria.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Autorização das chefias imediatas e declaração de disponibilidade</span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 14, § 1º</span>
+<span class="meta">Coordenador e chefias dos membros da equipe</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">A participação de docentes e técnico-administrativos depende de autorização da chefia imediata. No caso de docente em dedicação exclusiva, exige-se também a declaração de disponibilidade apresentada pelo próprio servidor.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Declaração sobre participação de familiares</span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 17</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Declare a inexistência de familiares do coordenador na equipe. Havendo, é preciso comprovar processo seletivo isonômico prévio, sem o qual a participação é vedada.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Descrição do VRI no plano de trabalho e no projeto básico, ou justificativa de dispensa <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 187/2023, art. 8º; dispensa pelo art. 5º</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Verifique primeiro se o projeto usa bens e serviços do IFTO. Se usar, o Valor de Ressarcimento Institucional entra no plano de trabalho. Se não usar, é preciso juntar a justificativa formal de dispensa. Ver a página do VRI.</p>
+</li>
+</ol></section>
+<section class="bloco"><div class="bloco-cab"><span class="bloco-id">B</span><div><h3>Direção-Geral do campus</h3><p class="bloco-quem">Diretor-Geral do campus contratante</p></div><span class="bloco-cont">6 itens</span></div>
+<p class="bloco-resumo">São atos de autoridade. Não dependem de conteúdo técnico, mas dependem de o bloco A estar completo. Encaminhe os quatro juntos, em um único despacho.</p>
+<ol class="docs">
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Aprovação do Estudo Preliminar</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 18</span>
+<span class="meta">Direção-Geral do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Despacho de aprovação, referenciando o número SEI do Estudo Preliminar.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Aprovação do Projeto Básico</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 6º, XXV</span>
+<span class="meta">Direção-Geral do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Despacho de aprovação, referenciando o número SEI do Projeto Básico.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Autorização para contratação direta</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 72</span>
+<span class="meta">Direção-Geral do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Ato da autoridade competente que autoriza prosseguir na contratação direta. Sem ele o setor financeiro não instrui a dispensa.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Documentos de habilitação jurídica do IFTO como contratante <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, arts. 62, I, e 66</span>
+<span class="meta">Direção-Geral do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Ato constitutivo, comprovante de inscrição no CNPJ e documentos do representante que assina, incluindo ato de nomeação ou termo de posse. Atenção, o checklist antigo do IFTO citava a Lei nº 8.666/1993 neste ponto, norma revogada. Use a Lei nº 14.133/2021.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Minuta de portaria de designação do Coordenador Geral do projeto</span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 52</span>
+<span class="meta">Direção-Geral do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">O coordenador promove a execução direta das atividades e responde pela aplicação dos recursos.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Minuta de portaria de designação do Fiscal do contrato <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, arts. 54 e 55</span>
+<span class="meta">Direção-Geral do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Precisa ser pessoa diferente do coordenador. É requisito de segregação de funções e a ausência dessa portaria é apontamento certo em auditoria.</p>
+</li>
+</ol></section>
+<section class="bloco"><div class="bloco-cab"><span class="bloco-id">C</span><div><h3>Setor financeiro e de contratos do campus</h3><p class="bloco-quem">Coordenação de administração, licitações e contratos do campus</p></div><span class="bloco-cont">5 itens</span></div>
+<p class="bloco-resumo">Bloco que converte o projeto em contratação formal. Só começa depois da autorização para contratação direta assinada pela Direção-Geral.</p>
+<ol class="docs">
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Justificativa para contratação por dispensa de licitação <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 75, XV; Res. CONSUP/IFTO nº 310/2024, art. 5º</span>
+<span class="meta">Setor financeiro do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Fundamento é a dispensa para contratação de fundação de apoio. Deve dialogar com a justificativa de mercado do bloco A.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Parecer de comprovação de habilitação para a execução dos serviços contratados</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, arts. 62 a 70</span>
+<span class="meta">Setor financeiro do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Atesta que a fundação de apoio reúne as condições de habilitação exigidas para executar o objeto.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Minuta de contrato com a fundação de apoio</span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 6º</span>
+<span class="meta">Setor de contratos do campus, com apoio da DREI</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">A minuta deve conter clara descrição do projeto, obrigações de cada parte, propriedade intelectual quando couber e o plano de trabalho como anexo.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Verificação da regularidade fiscal e trabalhista da fundação</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, arts. 68 e 69</span>
+<span class="meta">Setor financeiro do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Certidões dentro do prazo de validade na data da assinatura, não apenas na data da juntada. Certidão vencida no ato da assinatura invalida a etapa.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Consulta aos sistemas de débitos e de sanções administrativas</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 156</span>
+<span class="meta">Setor financeiro do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Consulta a CEIS, CNEP, CADIN e sistemas correlatos, com juntada dos comprovantes datados.</p>
+</li>
+</ol></section>
+<section class="bloco"><div class="bloco-cab"><span class="bloco-id">D</span><div><h3>Fundação de apoio</h3><p class="bloco-quem">Fundação de apoio credenciada, solicitada formalmente pelo campus</p></div><span class="bloco-cont">7 itens</span></div>
+<p class="bloco-resumo">Solicite este bloco por ofício logo no início. É documentação externa e o tempo de resposta não está sob controle do campus.</p>
+<ol class="docs">
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Ato de constituição e estatuto social</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 8.958/1994, art. 2º; Lei nº 14.133/2021, arts. 66 e 75, XV</span>
+<span class="meta">Fundação de apoio</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Deve comprovar finalidade não lucrativa e objeto estatutário de apoio ao ensino, à pesquisa e à extensão.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Documentos do responsável legal da fundação</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 66</span>
+<span class="meta">Fundação de apoio</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Documento de identificação da pessoa que assina o contrato, acompanhado da ata de nomeação, termo de posse ou documento correlato que comprove os poderes de representação.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Registro e credenciamento vigentes no MEC e no MCTI <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Lei nº 8.958/1994, art. 2º, III; Decreto nº 7.423/2010, art. 3º; Res. CONSUP/IFTO nº 310/2024, art. 1º, § 2º</span>
+<span class="meta">Fundação de apoio</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Verifique a data de validade. Credenciamento vencido contamina toda a dispensa de licitação e é o erro mais caro deste processo.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Autorização do CONSUP para apoiar o IFTO no exercício corrente <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 1º, § 2º</span>
+<span class="meta">Fundação de apoio, com confirmação na base normativa do IFTO</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">A autorização é renovada periodicamente. Confirme se a resolução vigente cobre o exercício em que o contrato será assinado.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Proposta com planilha demonstrativa dos custos operacionais <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 44</span>
+<span class="meta">Fundação de apoio</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">O ressarcimento de custos operacionais deve ser efetivamente demonstrado, com base em metodologia própria, e não pode ser superior a quinze por cento do instrumento pactuado.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Declaração de reputação ético-profissional e de capacidade técnica e financeira</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 75, XV</span>
+<span class="meta">Fundação de apoio</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Requisito expresso da hipótese de dispensa. A declaração deve ser assinada pelo representante legal.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Comprovação de regularidade fiscal e trabalhista</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, arts. 68 e 69</span>
+<span class="meta">Fundação de apoio</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Certidões federais, estaduais, municipais, FGTS e trabalhista. Confira as validades antes de encaminhar à Procuradoria.</p>
+</li>
+</ol></section>
+<section class="bloco"><div class="bloco-cab"><span class="bloco-id">E</span><div><h3>Reitoria, CONSUP e Procuradoria Federal</h3><p class="bloco-quem">Reitoria do IFTO, Conselho Superior e Procuradoria Federal junto ao IFTO</p></div><span class="bloco-cont">4 itens</span></div>
+<p class="bloco-resumo">Etapas fora do campus. Os prazos não são controlados pelo campus, o que torna a antecipação a única variável sob seu domínio.</p>
+<ol class="docs">
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Análise da Procuradoria Federal junto ao IFTO <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 7º; Lei nº 14.133/2021, art. 53, § 4º</span>
+<span class="meta">Procuradoria Federal junto ao IFTO</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Análise obrigatória dos instrumentos jurídicos. Encaminhe apenas com o processo completo, porque devolução por instrução incompleta reinicia a fila.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Apresentação e ratificação do projeto no Conselho Superior <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 8º, § 1º</span>
+<span class="meta">Reitoria e CONSUP</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Os projetos aprovados nos órgãos colegiados devem ser apresentados e ratificados no CONSUP até a implementação do COEPE. Verifique o calendário de reuniões, porque ele costuma ser o maior gargalo do cronograma.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Declaração de anuência expressa do Reitor</span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 12; Lei nº 8.958/1994, art. 1º-B</span>
+<span class="meta">Reitor</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Exigida quando a fundação de apoio for firmar instrumento com terceiro interessado em financiar o projeto. Não se aplica quando o recurso vem por descentralização ao próprio IFTO.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Assinatura do contrato e publicação</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 94</span>
+<span class="meta">Autoridade competente e setor de contratos</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Após a assinatura, registre o instrumento no controle de vigências da DREI no mesmo dia útil, para iniciar o acompanhamento de prazos.</p>
+</li>
+</ol></section></section><section class="pagina" id="p-documentacao-etapas-5-controles"><h1>5. Controles obrigatórios</h1><p class="chamada">Análise jurídica e ratificação colegiada. São as etapas que o campus não controla, e por isso as únicas em que antecipar é a única estratégia disponível.</p><ol class="trilha-etapas"><li class="feita"><a href="#p-documentacao-etapas-1-origem"><span class="bola">1</span><span class="rot">Origem do fomento</span></a></li><li class="feita"><a href="#p-documentacao-etapas-2-suap"><span class="bola">2</span><span class="rot">Cadastro no SUAP</span></a></li><li class="feita"><a href="#p-documentacao-etapas-3-sei"><span class="bola">3</span><span class="rot">Abertura do processo no SEI</span></a></li><li class="feita"><a href="#p-documentacao-etapas-4-documentos"><span class="bola">4</span><span class="rot">Documentos de contratação</span></a></li><li class="agora"><a href="#p-documentacao-etapas-5-controles"><span class="bola">5</span><span class="rot">Controles obrigatórios</span></a></li><li class=""><a href="#p-documentacao-etapas-6-assinatura"><span class="bola">6</span><span class="rot">Assinatura e portarias</span></a></li><li class=""><a href="#p-documentacao-etapas-7-execucao"><span class="bola">7</span><span class="rot">Execução e prestação de contas</span></a></li></ol>
+
+<dl class="ficha"><div><dt>Responsável</dt><dd>Procuradoria Federal, CONSUP e Reitoria</dd></div><div><dt>Produto desta etapa</dt><dd>Parecer jurídico e ratificação colegiada</dd></div><div><dt>Prazo sugerido</dt><dd>Prazo dos órgãos de controle</dd></div></dl>
+
+<h2>Análise da Procuradoria Federal</h2>
+<p>Os instrumentos jurídicos devem ser obrigatoriamente analisados pela Procuradoria Federal
+junto ao IFTO, por força do art. 53, § 4º, da Lei nº 14.133/2021, conforme determina o
+art. 7º da Resolução CONSUP/IFTO nº 310/2024.</p>
+<div class="aviso aviso-erro">
+<span class="rot">Regra de ouro</span>
+<p>Não encaminhe processo incompleto. Um processo devolvido por instrução deficiente volta
+para o fim da fila, e o tempo perdido é sempre maior do que o tempo que se ganharia
+encaminhando antes da hora. Antes de encaminhar, faça a conferência final descrita
+abaixo.</p>
+</div>
+
+<h3>Conferência final antes de encaminhar</h3>
+<ul>
+<li>Todos os itens marcados como críticos no checklist estão juntados e assinados.</li>
+<li>O plano de trabalho contém os nove elementos do art. 6º, V.</li>
+<li>As certidões da fundação de apoio estão dentro do prazo de validade e assim permanecerão pelas próximas semanas.</li>
+<li>O credenciamento no MEC e no MCTI e a autorização do CONSUP estão vigentes.</li>
+<li>A composição da equipe respeita a proporção de dois terços.</li>
+<li>O ressarcimento de custos operacionais da fundação não excede quinze por cento.</li>
+<li>Os valores do SUAP e do plano de trabalho do SEI coincidem.</li>
+<li>Coordenador e fiscal são pessoas distintas nas minutas de portaria.</li>
+<li>O VRI está no plano de trabalho ou há justificativa formal de dispensa.</li>
+</ul>
+<h3>Sobre a dispensa de manifestação jurídica</h3>
+<p>O pronunciamento da Procuradoria pode ser dispensado nos casos abrangidos por
+manifestação referencial, isto é, matérias idênticas e recorrentes, nos termos da
+Orientação Normativa nº 55/2014 da Advocacia-Geral da União e da Portaria nº 262/2017 da
+Procuradoria-Geral Federal, desde que a área técnica ateste de forma expressa que o caso
+concreto se amolda aos termos da manifestação, conforme o art. 7º, parágrafo único, da
+Resolução CONSUP/IFTO nº 310/2024.</p>
+<div class="aviso aviso-alerta">
+<span class="rot">Duas advertências sobre esse atestado</span>
+<p>Primeira: o atestado precisa ser expresso e específico. Remissão genérica ao parecer
+referencial não satisfaz o requisito e a dispensa não se sustenta.</p>
+<p>Segunda: em contratação de fundação de apoio, a hipótese de manifestação referencial
+dificilmente se configura, porque cada plano de trabalho é singular. Na dúvida, encaminhe
+para análise.</p>
+</div>
+
+<h2>Ratificação no Conselho Superior</h2>
+<p>Os projetos de ensino, de pesquisa, de extensão, de desenvolvimento institucional,
+científico e tecnológico e de estímulo à inovação, acompanhados dos respectivos planos de
+trabalho, submetem-se à aprovação do Conselho de Ensino, Pesquisa e Extensão na forma
+regimental. Até a implementação desse Conselho, os projetos aprovados nos órgãos
+colegiados devem ser apresentados e ratificados no Conselho Superior, conforme o art. 8º e
+seu § 1º da Resolução CONSUP/IFTO nº 310/2024.</p>
+<div class="aviso aviso-erro">
+<span class="rot">Este é o maior gargalo do cronograma</span>
+<p>A ratificação depende de pauta e de calendário de reuniões. Se a reunião do mês já
+ocorreu, o projeto aguarda a seguinte, e nenhum esforço do campus altera isso. Consulte o
+calendário do CONSUP <strong>na etapa 1</strong>, não aqui, e planeje o cronograma a partir
+dele.</p>
+</div>
+
+<h3>Casos com necessidade de sigilo</h3>
+<p>Projetos que demandem atenção especial quanto a sigilo podem ser submetidos apenas pelo
+resumo, contendo órgão financiador, pesquisadores participantes, orçamento, objetivos e
+atividades que justifiquem a classificação, nos termos do art. 8º, § 2º.</p>
+<h3>Projetos de inovação</h3>
+<p>Os projetos de desenvolvimento científico, tecnológico e de estímulo à inovação em áreas
+estratégicas e os de fomento à inovação para desenvolvimento de criações são avaliados e
+aprovados pelo Núcleo de Inovação Tecnológica da Diretoria de Inovação e Empreendedorismo
+da PROPI, conforme o art. 8º, § 3º. Essa avaliação é adicional, não substitutiva.</p>
+<h2>Instrução da dispensa de licitação</h2>
+<p>Em paralelo, corre a instrução do processo de dispensa, com fundamento no art. 75, XV, da
+Lei nº 14.133/2021, realizando-se, sempre que possível, pesquisa de preços de mercado ou
+utilização de preços de referência, conforme o art. 64 da Resolução CONSUP/IFTO
+nº 310/2024.</p></section><section class="pagina" id="p-documentacao-etapas-6-assinatura"><h1>6. Assinatura e portarias</h1><p class="chamada">O contrato assinado sem portaria de fiscal e sem registro de vigência é um contrato que ninguém acompanha. Esta etapa fecha o ciclo de formalização.</p><ol class="trilha-etapas"><li class="feita"><a href="#p-documentacao-etapas-1-origem"><span class="bola">1</span><span class="rot">Origem do fomento</span></a></li><li class="feita"><a href="#p-documentacao-etapas-2-suap"><span class="bola">2</span><span class="rot">Cadastro no SUAP</span></a></li><li class="feita"><a href="#p-documentacao-etapas-3-sei"><span class="bola">3</span><span class="rot">Abertura do processo no SEI</span></a></li><li class="feita"><a href="#p-documentacao-etapas-4-documentos"><span class="bola">4</span><span class="rot">Documentos de contratação</span></a></li><li class="feita"><a href="#p-documentacao-etapas-5-controles"><span class="bola">5</span><span class="rot">Controles obrigatórios</span></a></li><li class="agora"><a href="#p-documentacao-etapas-6-assinatura"><span class="bola">6</span><span class="rot">Assinatura e portarias</span></a></li><li class=""><a href="#p-documentacao-etapas-7-execucao"><span class="bola">7</span><span class="rot">Execução e prestação de contas</span></a></li></ol>
+
+<dl class="ficha"><div><dt>Responsável</dt><dd>Autoridade competente e setor de contratos</dd></div><div><dt>Produto desta etapa</dt><dd>Contrato assinado, publicado e equipe designada</dd></div><div><dt>Prazo sugerido</dt><dd>10 dias úteis</dd></div></dl>
+
+<h2>Sequência de conclusão</h2>
+<ol class="passos">
+<li><strong>Ajuste a minuta conforme o parecer jurídico</strong>
+
+Se a Procuradoria apontou ressalvas, atenda a todas e registre no processo o atendimento
+item a item. Ressalva atendida sem registro é ressalva não atendida, do ponto de vista de
+quem audita depois.
+</li>
+<li><strong>Verifique novamente as certidões</strong>
+
+Certidão válida na data do parecer pode estar vencida na data da assinatura. Essa
+reconferência leva minutos e evita a nulidade mais banal deste processo.
+</li>
+<li><strong>Colha as assinaturas</strong>
+
+Assinatura da autoridade competente do IFTO e do representante legal da fundação de apoio.
+Se o representante da fundação assina como usuário externo, confirme que o cadastro está
+liberado antes de disponibilizar o documento para assinatura.
+</li>
+<li><strong>Publique o extrato</strong>
+
+Publicidade do instrumento na forma exigida pela Lei nº 14.133/2021.
+</li>
+<li><strong>Emita as duas portarias</strong>
+
+A de designação do coordenador e a de designação do fiscal, em pessoas distintas. Sem
+elas, a execução começa sem responsável formal.
+</li>
+<li><strong>Registre no controle de vigências da DREI</strong>
+
+No mesmo dia útil da assinatura. É o registro que dispara os alertas de 180, 90 e 30 dias
+antes do termo final.
+</li>
+<li><strong>Divulgue no portal institucional</strong>
+
+O IFTO deve manter no portal institucional dados e informações sobre seu relacionamento
+com a fundação de apoio quanto aos projetos executados, podendo utilizar link de acesso ao
+portal da fundação ou a outra plataforma do governo federal, nos termos do art. 65 da
+Resolução CONSUP/IFTO nº 310/2024.
+</li>
+</ol>
+<h2>As duas portarias, lado a lado</h2>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Coordenador do projeto</th>
+<th>Fiscal do contrato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quem pode ser</td>
+<td>Servidor do IFTO</td>
+<td>Servidor ocupante de cargo efetivo ou em comissão, com qualificação para a função</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>Art. 52</td>
+<td>Art. 54</td>
+</tr>
+<tr>
+<td>Principais deveres</td>
+<td>Promover a execução direta das atividades, ordenar despesas conforme o plano, requerer alterações e prorrogações em tempo hábil, responder pela aplicação dos recursos, atestar notas fiscais, apresentar relatórios</td>
+<td>Acompanhar metas e resultados acadêmicos, assistir o coordenador quanto a falhas, fiscalizar a composição da equipe quanto a cônjuges e parentes até o terceiro grau, fiscalizar a contratação suplementar de pessoal pela fundação, apresentar relatório de análise técnica</td>
+</tr>
+<tr>
+<td>Podem ser a mesma pessoa</td>
+<td>Não</td>
+<td>Não</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="aviso aviso-erro">
+<span class="rot">Consequência de não designar o fiscal</span>
+<p>A figura do fiscal existe para garantir a segregação de funções. Contrato em execução sem
+fiscal designado significa que quem executa é quem atesta a própria execução, situação que
+os órgãos de controle apontam de forma sistemática.</p>
+</div>
+
+<h2>Antes de considerar a etapa encerrada</h2>
+<ul>
+<li>Contrato assinado por ambas as partes e juntado ao processo.</li>
+<li>Extrato publicado.</li>
+<li>Portarias de coordenador e de fiscal emitidas e cientificadas aos designados.</li>
+<li>Instrumento registrado no controle de vigências da DREI, com data de início e termo final.</li>
+<li>Divulgação no portal institucional providenciada.</li>
+<li>Coordenador e fiscal informados dos prazos de relatório da etapa seguinte.</li>
+</ul></section><section class="pagina" id="p-documentacao-etapas-7-execucao"><h1>7. Execução e prestação de contas</h1><p class="chamada">A etapa mais longa e a que menos recebe atenção. É onde nasce a pendência que impede o coordenador de submeter o projeto seguinte.</p><ol class="trilha-etapas"><li class="feita"><a href="#p-documentacao-etapas-1-origem"><span class="bola">1</span><span class="rot">Origem do fomento</span></a></li><li class="feita"><a href="#p-documentacao-etapas-2-suap"><span class="bola">2</span><span class="rot">Cadastro no SUAP</span></a></li><li class="feita"><a href="#p-documentacao-etapas-3-sei"><span class="bola">3</span><span class="rot">Abertura do processo no SEI</span></a></li><li class="feita"><a href="#p-documentacao-etapas-4-documentos"><span class="bola">4</span><span class="rot">Documentos de contratação</span></a></li><li class="feita"><a href="#p-documentacao-etapas-5-controles"><span class="bola">5</span><span class="rot">Controles obrigatórios</span></a></li><li class="feita"><a href="#p-documentacao-etapas-6-assinatura"><span class="bola">6</span><span class="rot">Assinatura e portarias</span></a></li><li class="agora"><a href="#p-documentacao-etapas-7-execucao"><span class="bola">7</span><span class="rot">Execução e prestação de contas</span></a></li></ol>
+
+<dl class="ficha"><div><dt>Responsável</dt><dd>Coordenador, fiscal e fundação de apoio</dd></div><div><dt>Produto desta etapa</dt><dd>Relatórios, prestação de contas e parecer final</dd></div><div><dt>Prazo sugerido</dt><dd>Toda a vigência</dd></div></dl>
+
+<h2>Obrigações durante a execução</h2>
+<h3>Do coordenador</h3>
+<p>Nos termos do art. 53 da Resolução CONSUP/IFTO nº 310/2024, cabe ao coordenador ordenar as
+despesas conforme o plano de trabalho, requerer alteração do plano e prorrogação em tempo
+hábil, responder pela aplicação dos recursos, elaborar e encaminhar os relatórios técnicos
+e o relatório de cumprimento final, atestar notas fiscais e apresentar relatório de
+atividades semestralmente ou quando solicitado.</p>
+<div class="aviso aviso-erro">
+<span class="rot">Consequência direta de não cumprir</span>
+<p>O coordenador que estiver em débito quanto a essas obrigações não poderá apresentar nem
+ter aprovado novo projeto até que regularize a situação, conforme o art. 53, § 1º. Essa
+pendência costuma ser descoberta no pior momento possível, que é a submissão do projeto
+seguinte.</p>
+</div>
+
+<h3>Do fiscal</h3>
+<p>Apresentar relatório de análise técnica atestando a regular execução do plano de trabalho e
+o cumprimento das metas e resultados acadêmicos, além das demais atribuições do art. 55.</p>
+<h3>Da fundação de apoio</h3>
+<p>Apresentar relatórios financeiros parciais e finais, nos prazos e condições estabelecidos
+no instrumento firmado, conforme o art. 51.</p>
+<h2>Alteração do plano de trabalho</h2>
+<p>As rubricas do plano de trabalho podem ser alteradas em até vinte por cento sem
+necessidade de prévia anuência da contratante ou concedente, desde que previamente
+justificada pelo coordenador do projeto, nos termos do art. 46 do Decreto nº 9.283/2018,
+conforme recepcionado pelo art. 6º, § 4º, da Resolução CONSUP/IFTO nº 310/2024.</p>
+<p>Alteração superior a esse limite exige aditivo, e o aditivo percorre novamente a modelagem
+da minuta, a análise jurídica e a assinatura. Planeje com antecedência.</p>
+<h2>Prestação de contas</h2>
+<ol class="passos">
+<li><strong>A fundação apresenta a prestação de contas</strong>
+
+Prazo de 60 dias corridos, contados do encerramento do prazo estabelecido para a execução
+do projeto, conforme o art. 58.
+</li>
+<li><strong>O IFTO emite o parecer final circunstanciado</strong>
+
+Prazo de 120 dias corridos, contados do recebimento da documentação enviada pela fundação
+de apoio, conforme o art. 60.
+</li>
+<li><strong>Destinação dos saldos</strong>
+
+Os saldos remanescentes são transferidos à conta de recursos próprios do IFTO ao final da
+vigência dos projetos, observada a legislação orçamentária, ou devolvidos à concedente,
+desde que previsto no instrumento jurídico, conforme o art. 6º, § 5º.
+</li>
+<li><strong>Encerramento e baixa</strong>
+
+Não subsistindo pendências, o acompanhamento pela DREI é encerrado, com baixa no controle
+de vigências e encaminhamento para arquivamento.
+</li>
+</ol>
+<h2>Documentos da prestação de contas</h2>
+<p>Reúna ao longo da execução, e não no final.</p>
+<ul>
+<li>Demonstrativo de receita e de despesa.</li>
+<li>Relação de pagamentos realizados a pessoas físicas e jurídicas, discriminando a carga horária dos beneficiários quando for o caso.</li>
+<li>Extratos bancários referentes à vigência do projeto.</li>
+<li>Relatório técnico de cumprimento do objeto, elaborado pelo coordenador, abrangendo no mínimo as ações e metas do plano de trabalho.</li>
+<li>Relatório de análise técnica do fiscal, atestando a regular execução e o cumprimento das metas.</li>
+<li>Relatório de avaliação de desempenho, quando emitido pelo setor competente.</li>
+</ul>
+<h2>Calendário de alertas da DREI</h2>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th>Momento</th>
+<th>O que a DREI faz</th>
+<th>O que se espera do coordenador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>180 dias do termo final</td>
+<td>Primeiro alerta</td>
+<td>Avaliar interesse na continuidade</td>
+</tr>
+<tr>
+<td>90 dias do termo final</td>
+<td>Cobrança formal</td>
+<td>Manifestar-se sobre prorrogação e situação dos relatórios</td>
+</tr>
+<tr>
+<td>30 dias do termo final</td>
+<td>Alerta crítico</td>
+<td>Decidir entre prorrogação e encerramento</td>
+</tr>
+<tr>
+<td>Termo final</td>
+<td>Início da contagem dos 60 dias</td>
+<td>Cobrar a prestação de contas da fundação</td>
+</tr>
+<tr>
+<td>Termo final + 60 dias</td>
+<td>Recebimento da prestação de contas</td>
+<td>Início da contagem dos 120 dias para o parecer final</td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="pagina" id="p-documentacao-referencia-checklist"><h1>Checklist completo</h1><p class="chamada">Todos os documentos do processo, organizados pelos cinco blocos de responsabilidade. Use como conferência antes de encaminhar aos controles.</p><p>Este é o checklist de referência da contratação de fundação de apoio. Ele reúne <strong>todos os
+itens</strong>, não apenas as pendências, para que cada setor saiba exatamente o que precisa
+produzir. Itens marcados como críticos são os que reprovam o processo na análise jurídica.</p>
+<div class="aviso aviso-alerta">
+<span class="rot">Qual checklist prevalece</span>
+<p>Nos termos do art. 63 da Resolução CONSUP/IFTO nº 310/2024, os documentos necessários
+para a solicitação de aprovação ao colegiado competente devem atender ao checklist adotado
+e repassado pelo setor competente da Administração. Havendo checklist oficial para o mesmo
+instrumento, aquele prevalece e este o complementa.</p>
+</div>
+
+<div class="progresso">
+  <div class="progresso-txt"><span id="prog-txt">0 documentos</span><button id="prog-limpar" type="button">Limpar marcações</button></div>
+  <div class="progresso-barra"><div id="prog-barra"></div></div>
+</div>
+
+<p>A marcação abaixo serve apenas para conferência em tela e não fica salva ao fechar a
+página. O registro formal do que foi juntado é o processo no SEI.</p>
+<section class="bloco"><div class="bloco-cab"><span class="bloco-id">A</span><div><h3>Coordenação do projeto</h3><p class="bloco-quem">Servidor coordenador, com apoio da coordenação de extensão ou de pesquisa do campus</p></div><span class="bloco-cont">12 itens</span></div>
+<p class="bloco-resumo">É o bloco que mais atrasa o processo, porque depende de conteúdo técnico que só o coordenador domina. Comece por ele, no mesmo dia em que o fomento for confirmado.</p>
+<ol class="docs">
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Projeto Básico de Extensão <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 6º, I</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Clara descrição do projeto de ensino, pesquisa, extensão, desenvolvimento institucional, científico e tecnológico ou de estímulo à inovação a ser realizado. Não confunda com o Projeto Básico de contratação da fundação, que é outro documento e trata da contratação, não do objeto acadêmico.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Plano de Trabalho <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 6º, V</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Precisa conter os nove elementos do inciso V. Falta de qualquer um deles devolve o processo. A lista está na página da Etapa 4.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Estudo Preliminar</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 18, § 1º</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Demonstra a necessidade da contratação e a solução escolhida. Elabore antes do Projeto Básico de contratação, porque este se apoia naquele.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Projeto Básico de contratação de fundação de apoio</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 6º, XXV</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Descreve o que a fundação de apoio vai executar, com prazos, valores e forma de medição. É o documento que a Procuradoria lê primeiro.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Justificativa para contratação da fundação de apoio</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 8.958/1994, art. 1º; Res. CONSUP/IFTO nº 310/2024, art. 4º</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Explique por que o apoio da fundação é indispensável para a execução deste projeto específico. Justificativa genérica é motivo recorrente de devolução.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Declaração de finalidade de contratação da fundação de apoio</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 8.958/1994, art. 1º</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Declara que o objeto se enquadra nas finalidades legais de apoio a projetos de ensino, pesquisa, extensão, desenvolvimento institucional, científico e tecnológico ou estímulo à inovação.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Justificativa da desnecessidade de análise de riscos</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 18, X</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Cabível quando a contratação não apresenta risco relevante. Se houver risco relevante, o correto é elaborar a análise, não justificar a dispensa.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Justificativa de mercado</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 23; Res. CONSUP/IFTO nº 310/2024, art. 64</span>
+<span class="meta">Coordenador do projeto, com apoio do setor financeiro</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Realizar, sempre que possível, pesquisa de preços de mercado ou utilizar preços de referência. Registre no processo a metodologia usada.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Declaração de composição da equipe executora <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 14</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Comprove que ao menos dois terços da equipe são pessoas vinculadas ao IFTO, sem contar os participantes externos vinculados à fundação de apoio. Este é um dos primeiros pontos verificados em auditoria.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Autorização das chefias imediatas e declaração de disponibilidade</span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 14, § 1º</span>
+<span class="meta">Coordenador e chefias dos membros da equipe</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">A participação de docentes e técnico-administrativos depende de autorização da chefia imediata. No caso de docente em dedicação exclusiva, exige-se também a declaração de disponibilidade apresentada pelo próprio servidor.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Declaração sobre participação de familiares</span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 17</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Declare a inexistência de familiares do coordenador na equipe. Havendo, é preciso comprovar processo seletivo isonômico prévio, sem o qual a participação é vedada.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Descrição do VRI no plano de trabalho e no projeto básico, ou justificativa de dispensa <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 187/2023, art. 8º; dispensa pelo art. 5º</span>
+<span class="meta">Coordenador do projeto</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Verifique primeiro se o projeto usa bens e serviços do IFTO. Se usar, o Valor de Ressarcimento Institucional entra no plano de trabalho. Se não usar, é preciso juntar a justificativa formal de dispensa. Ver a página do VRI.</p>
+</li>
+</ol></section>
+<section class="bloco"><div class="bloco-cab"><span class="bloco-id">B</span><div><h3>Direção-Geral do campus</h3><p class="bloco-quem">Diretor-Geral do campus contratante</p></div><span class="bloco-cont">6 itens</span></div>
+<p class="bloco-resumo">São atos de autoridade. Não dependem de conteúdo técnico, mas dependem de o bloco A estar completo. Encaminhe os quatro juntos, em um único despacho.</p>
+<ol class="docs">
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Aprovação do Estudo Preliminar</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 18</span>
+<span class="meta">Direção-Geral do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Despacho de aprovação, referenciando o número SEI do Estudo Preliminar.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Aprovação do Projeto Básico</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 6º, XXV</span>
+<span class="meta">Direção-Geral do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Despacho de aprovação, referenciando o número SEI do Projeto Básico.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Autorização para contratação direta</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 72</span>
+<span class="meta">Direção-Geral do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Ato da autoridade competente que autoriza prosseguir na contratação direta. Sem ele o setor financeiro não instrui a dispensa.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Documentos de habilitação jurídica do IFTO como contratante <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, arts. 62, I, e 66</span>
+<span class="meta">Direção-Geral do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Ato constitutivo, comprovante de inscrição no CNPJ e documentos do representante que assina, incluindo ato de nomeação ou termo de posse. Atenção, o checklist antigo do IFTO citava a Lei nº 8.666/1993 neste ponto, norma revogada. Use a Lei nº 14.133/2021.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Minuta de portaria de designação do Coordenador Geral do projeto</span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 52</span>
+<span class="meta">Direção-Geral do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">O coordenador promove a execução direta das atividades e responde pela aplicação dos recursos.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Minuta de portaria de designação do Fiscal do contrato <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, arts. 54 e 55</span>
+<span class="meta">Direção-Geral do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Precisa ser pessoa diferente do coordenador. É requisito de segregação de funções e a ausência dessa portaria é apontamento certo em auditoria.</p>
+</li>
+</ol></section>
+<section class="bloco"><div class="bloco-cab"><span class="bloco-id">C</span><div><h3>Setor financeiro e de contratos do campus</h3><p class="bloco-quem">Coordenação de administração, licitações e contratos do campus</p></div><span class="bloco-cont">5 itens</span></div>
+<p class="bloco-resumo">Bloco que converte o projeto em contratação formal. Só começa depois da autorização para contratação direta assinada pela Direção-Geral.</p>
+<ol class="docs">
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Justificativa para contratação por dispensa de licitação <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 75, XV; Res. CONSUP/IFTO nº 310/2024, art. 5º</span>
+<span class="meta">Setor financeiro do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Fundamento é a dispensa para contratação de fundação de apoio. Deve dialogar com a justificativa de mercado do bloco A.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Parecer de comprovação de habilitação para a execução dos serviços contratados</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, arts. 62 a 70</span>
+<span class="meta">Setor financeiro do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Atesta que a fundação de apoio reúne as condições de habilitação exigidas para executar o objeto.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Minuta de contrato com a fundação de apoio</span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 6º</span>
+<span class="meta">Setor de contratos do campus, com apoio da DREI</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">A minuta deve conter clara descrição do projeto, obrigações de cada parte, propriedade intelectual quando couber e o plano de trabalho como anexo.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Verificação da regularidade fiscal e trabalhista da fundação</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, arts. 68 e 69</span>
+<span class="meta">Setor financeiro do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Certidões dentro do prazo de validade na data da assinatura, não apenas na data da juntada. Certidão vencida no ato da assinatura invalida a etapa.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Consulta aos sistemas de débitos e de sanções administrativas</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 156</span>
+<span class="meta">Setor financeiro do campus</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Consulta a CEIS, CNEP, CADIN e sistemas correlatos, com juntada dos comprovantes datados.</p>
+</li>
+</ol></section>
+<section class="bloco"><div class="bloco-cab"><span class="bloco-id">D</span><div><h3>Fundação de apoio</h3><p class="bloco-quem">Fundação de apoio credenciada, solicitada formalmente pelo campus</p></div><span class="bloco-cont">7 itens</span></div>
+<p class="bloco-resumo">Solicite este bloco por ofício logo no início. É documentação externa e o tempo de resposta não está sob controle do campus.</p>
+<ol class="docs">
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Ato de constituição e estatuto social</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 8.958/1994, art. 2º; Lei nº 14.133/2021, arts. 66 e 75, XV</span>
+<span class="meta">Fundação de apoio</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Deve comprovar finalidade não lucrativa e objeto estatutário de apoio ao ensino, à pesquisa e à extensão.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Documentos do responsável legal da fundação</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 66</span>
+<span class="meta">Fundação de apoio</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Documento de identificação da pessoa que assina o contrato, acompanhado da ata de nomeação, termo de posse ou documento correlato que comprove os poderes de representação.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Registro e credenciamento vigentes no MEC e no MCTI <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Lei nº 8.958/1994, art. 2º, III; Decreto nº 7.423/2010, art. 3º; Res. CONSUP/IFTO nº 310/2024, art. 1º, § 2º</span>
+<span class="meta">Fundação de apoio</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Verifique a data de validade. Credenciamento vencido contamina toda a dispensa de licitação e é o erro mais caro deste processo.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Autorização do CONSUP para apoiar o IFTO no exercício corrente <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 1º, § 2º</span>
+<span class="meta">Fundação de apoio, com confirmação na base normativa do IFTO</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">A autorização é renovada periodicamente. Confirme se a resolução vigente cobre o exercício em que o contrato será assinado.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Proposta com planilha demonstrativa dos custos operacionais <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 44</span>
+<span class="meta">Fundação de apoio</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">O ressarcimento de custos operacionais deve ser efetivamente demonstrado, com base em metodologia própria, e não pode ser superior a quinze por cento do instrumento pactuado.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Declaração de reputação ético-profissional e de capacidade técnica e financeira</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 75, XV</span>
+<span class="meta">Fundação de apoio</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Requisito expresso da hipótese de dispensa. A declaração deve ser assinada pelo representante legal.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Comprovação de regularidade fiscal e trabalhista</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, arts. 68 e 69</span>
+<span class="meta">Fundação de apoio</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Certidões federais, estaduais, municipais, FGTS e trabalhista. Confira as validades antes de encaminhar à Procuradoria.</p>
+</li>
+</ol></section>
+<section class="bloco"><div class="bloco-cab"><span class="bloco-id">E</span><div><h3>Reitoria, CONSUP e Procuradoria Federal</h3><p class="bloco-quem">Reitoria do IFTO, Conselho Superior e Procuradoria Federal junto ao IFTO</p></div><span class="bloco-cont">4 itens</span></div>
+<p class="bloco-resumo">Etapas fora do campus. Os prazos não são controlados pelo campus, o que torna a antecipação a única variável sob seu domínio.</p>
+<ol class="docs">
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Análise da Procuradoria Federal junto ao IFTO <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 7º; Lei nº 14.133/2021, art. 53, § 4º</span>
+<span class="meta">Procuradoria Federal junto ao IFTO</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Análise obrigatória dos instrumentos jurídicos. Encaminhe apenas com o processo completo, porque devolução por instrução incompleta reinicia a fila.</p>
+</li>
+<li class="doc doc-critico"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Apresentação e ratificação do projeto no Conselho Superior <span class="selo">reprova o processo</span></span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 8º, § 1º</span>
+<span class="meta">Reitoria e CONSUP</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Os projetos aprovados nos órgãos colegiados devem ser apresentados e ratificados no CONSUP até a implementação do COEPE. Verifique o calendário de reuniões, porque ele costuma ser o maior gargalo do cronograma.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Declaração de anuência expressa do Reitor</span></label><div class="doc-meta">
+<span class="meta base">Res. CONSUP/IFTO nº 310/2024, art. 12; Lei nº 8.958/1994, art. 1º-B</span>
+<span class="meta">Reitor</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Exigida quando a fundação de apoio for firmar instrumento com terceiro interessado em financiar o projeto. Não se aplica quando o recurso vem por descentralização ao próprio IFTO.</p>
+</li>
+<li class="doc"><label class="doc-cab"><input type="checkbox" class="ck"><span class="doc-nome">Assinatura do contrato e publicação</span></label><div class="doc-meta">
+<span class="meta base">Lei nº 14.133/2021, art. 94</span>
+<span class="meta">Autoridade competente e setor de contratos</span>
+<span class="meta modelo">Modelo SEI: <i>a definir</i></span></div>
+<p class="doc-obs">Após a assinatura, registre o instrumento no controle de vigências da DREI no mesmo dia útil, para iniciar o acompanhamento de prazos.</p>
+</li>
+</ol></section>
+
+<h2>Resumo por bloco</h2>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th>Bloco</th>
+<th>Responsável</th>
+<th>Itens</th>
+<th>Itens críticos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong> Coordenação do projeto</td>
+<td>Servidor coordenador, com apoio da coordenação de extensão ou de pesquisa do campus</td>
+<td>12</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>B</strong> Direção-Geral do campus</td>
+<td>Diretor-Geral do campus contratante</td>
+<td>6</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>C</strong> Setor financeiro e de contratos do campus</td>
+<td>Coordenação de administração, licitações e contratos do campus</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>D</strong> Fundação de apoio</td>
+<td>Fundação de apoio credenciada, solicitada formalmente pelo campus</td>
+<td>7</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>E</strong> Reitoria, CONSUP e Procuradoria Federal</td>
+<td>Reitoria do IFTO, Conselho Superior e Procuradoria Federal junto ao IFTO</td>
+<td>4</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+</div></section><section class="pagina" id="p-documentacao-referencia-modelos-sei"><h1>Documentos modelo no SEI</h1><p class="chamada">Sempre que existir um documento modelo já aprovado, o número SEI aparece aqui, para você copiar em vez de redigir do zero.</p><h2>Como usar esta tabela</h2>
+<p>Localize o documento que precisa produzir, copie o número SEI indicado, abra esse documento
+no sistema e use a função de duplicar ou copiar conteúdo. Partir de um modelo já aprovado
+pela Procuradoria reduz drasticamente a chance de devolução.</p>
+<div class="aviso aviso-info">
+<span class="rot">Enquanto os números não estiverem preenchidos</span>
+<p>Os campos exibidos como <i>a definir</i> ainda não têm modelo indicado. Assim que um
+processo bem-sucedido for concluído, os números devem ser cadastrados aqui, para que os
+próximos coordenadores partam de algo pronto. Ver a página
+<a href="#p-documentacao-referencia-como-editar">Como editar este guia</a>,
+seção "Cadastrar um documento modelo".</p>
+</div>
+
+<h2>Tabela de modelos</h2>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th>Bloco</th>
+<th>Documento</th>
+<th>Modelo SEI</th>
+<th>Base normativa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Projeto Básico de Extensão</td>
+<td><em>a definir</em></td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 6º, I</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Plano de Trabalho</td>
+<td><em>a definir</em></td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 6º, V</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Estudo Preliminar</td>
+<td><em>a definir</em></td>
+<td>Lei nº 14.133/2021, art. 18, § 1º</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Projeto Básico de contratação de fundação de apoio</td>
+<td><em>a definir</em></td>
+<td>Lei nº 14.133/2021, art. 6º, XXV</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Justificativa para contratação da fundação de apoio</td>
+<td><em>a definir</em></td>
+<td>Lei nº 8.958/1994, art. 1º; Res. CONSUP/IFTO nº 310/2024, art. 4º</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Declaração de finalidade de contratação da fundação de apoio</td>
+<td><em>a definir</em></td>
+<td>Lei nº 8.958/1994, art. 1º</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Justificativa da desnecessidade de análise de riscos</td>
+<td><em>a definir</em></td>
+<td>Lei nº 14.133/2021, art. 18, X</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Justificativa de mercado</td>
+<td><em>a definir</em></td>
+<td>Lei nº 14.133/2021, art. 23; Res. CONSUP/IFTO nº 310/2024, art. 64</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Declaração de composição da equipe executora</td>
+<td><em>a definir</em></td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 14</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Autorização das chefias imediatas e declaração de disponibilidade</td>
+<td><em>a definir</em></td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 14, § 1º</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Declaração sobre participação de familiares</td>
+<td><em>a definir</em></td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 17</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Descrição do VRI no plano de trabalho e no projeto básico, ou justificativa de dispensa</td>
+<td><em>a definir</em></td>
+<td>Res. CONSUP/IFTO nº 187/2023, art. 8º; dispensa pelo art. 5º</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Aprovação do Estudo Preliminar</td>
+<td><em>a definir</em></td>
+<td>Lei nº 14.133/2021, art. 18</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Aprovação do Projeto Básico</td>
+<td><em>a definir</em></td>
+<td>Lei nº 14.133/2021, art. 6º, XXV</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Autorização para contratação direta</td>
+<td><em>a definir</em></td>
+<td>Lei nº 14.133/2021, art. 72</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Documentos de habilitação jurídica do IFTO como contratante</td>
+<td><em>a definir</em></td>
+<td>Lei nº 14.133/2021, arts. 62, I, e 66</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Minuta de portaria de designação do Coordenador Geral do projeto</td>
+<td><em>a definir</em></td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 52</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Minuta de portaria de designação do Fiscal do contrato</td>
+<td><em>a definir</em></td>
+<td>Res. CONSUP/IFTO nº 310/2024, arts. 54 e 55</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Justificativa para contratação por dispensa de licitação</td>
+<td><em>a definir</em></td>
+<td>Lei nº 14.133/2021, art. 75, XV; Res. CONSUP/IFTO nº 310/2024, art. 5º</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Parecer de comprovação de habilitação para a execução dos serviços contratados</td>
+<td><em>a definir</em></td>
+<td>Lei nº 14.133/2021, arts. 62 a 70</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Minuta de contrato com a fundação de apoio</td>
+<td><em>a definir</em></td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 6º</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Verificação da regularidade fiscal e trabalhista da fundação</td>
+<td><em>a definir</em></td>
+<td>Lei nº 14.133/2021, arts. 68 e 69</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Consulta aos sistemas de débitos e de sanções administrativas</td>
+<td><em>a definir</em></td>
+<td>Lei nº 14.133/2021, art. 156</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Ato de constituição e estatuto social</td>
+<td><em>a definir</em></td>
+<td>Lei nº 8.958/1994, art. 2º; Lei nº 14.133/2021, arts. 66 e 75, XV</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Documentos do responsável legal da fundação</td>
+<td><em>a definir</em></td>
+<td>Lei nº 14.133/2021, art. 66</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Registro e credenciamento vigentes no MEC e no MCTI</td>
+<td><em>a definir</em></td>
+<td>Lei nº 8.958/1994, art. 2º, III; Decreto nº 7.423/2010, art. 3º; Res. CONSUP/IFTO nº 310/2024, art. 1º, § 2º</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Autorização do CONSUP para apoiar o IFTO no exercício corrente</td>
+<td><em>a definir</em></td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 1º, § 2º</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Proposta com planilha demonstrativa dos custos operacionais</td>
+<td><em>a definir</em></td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 44</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Declaração de reputação ético-profissional e de capacidade técnica e financeira</td>
+<td><em>a definir</em></td>
+<td>Lei nº 14.133/2021, art. 75, XV</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Comprovação de regularidade fiscal e trabalhista</td>
+<td><em>a definir</em></td>
+<td>Lei nº 14.133/2021, arts. 68 e 69</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Análise da Procuradoria Federal junto ao IFTO</td>
+<td><em>a definir</em></td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 7º; Lei nº 14.133/2021, art. 53, § 4º</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Apresentação e ratificação do projeto no Conselho Superior</td>
+<td><em>a definir</em></td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 8º, § 1º</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Declaração de anuência expressa do Reitor</td>
+<td><em>a definir</em></td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 12; Lei nº 8.958/1994, art. 1º-B</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Assinatura do contrato e publicação</td>
+<td><em>a definir</em></td>
+<td>Lei nº 14.133/2021, art. 94</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>Processo de referência</h2>
+<p>Quando existir um processo concluído que sirva de modelo integral, registre-o abaixo
+editando esta página. Um processo de referência é mais útil do que documentos avulsos,
+porque mostra também a ordem de juntada e o encadeamento dos despachos.</p>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Processo SEI de referência</td>
+<td><em>a definir</em></td>
+</tr>
+<tr>
+<td>Campus</td>
+<td><em>a definir</em></td>
+</tr>
+<tr>
+<td>Objeto</td>
+<td><em>a definir</em></td>
+</tr>
+<tr>
+<td>Fundação de apoio</td>
+<td><em>a definir</em></td>
+</tr>
+<tr>
+<td>Situação</td>
+<td><em>a definir</em></td>
+</tr>
+<tr>
+<td>Observação</td>
+<td><em>a definir</em></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>Onde encontrar minutas institucionais</h2>
+<p>A Diretoria de Relações Institucionais mantém minutas e pareceres publicados no portal do
+IFTO. Consulte antes de redigir qualquer instrumento:
+<a href="https://portal.ifto.edu.br/ifto/reitoria/pro-reitorias/proex/relacoes-institucionais">https://portal.ifto.edu.br/ifto/reitoria/pro-reitorias/proex/relacoes-institucionais</a>.</p></section><section class="pagina" id="p-documentacao-referencia-vri"><h1>Valor de Ressarcimento Institucional</h1><p class="chamada">Se o projeto usa bens e serviços do IFTO, há ressarcimento a calcular. Se não usa, é preciso justificar formalmente a dispensa. Não existe terceira opção.</p><h2>O que é</h2>
+<p>O Valor de Ressarcimento Institucional é a contrapartida devida ao IFTO pela utilização de
+seu patrimônio na execução de projetos com fundação de apoio. A matéria é disciplinada pela
+Resolução CONSUP/IFTO nº 187, de 28 de fevereiro de 2023, referida expressamente pela
+Resolução CONSUP/IFTO nº 310/2024 ao tratar dos custos operacionais e do ressarcimento ao
+IFTO pela utilização de seus bens e serviços.</p>
+<h2>O que conta como patrimônio utilizado</h2>
+<p>O patrimônio tangível e intangível do IFTO empregado no projeto constitui recurso público a
+ser contabilizado e discriminado no plano de trabalho, acompanhado de planilha de
+detalhamento de custos, nos termos do art. 43 e do seu § 1º da Resolução nº 310/2024. Isso
+inclui laboratórios, salas de aula, recursos humanos, materiais, o nome e a imagem da
+instituição, redes de tecnologia da informação e o conhecimento acadêmico gerado.</p>
+<h2>A decisão que você precisa tomar</h2>
+<div class="aviso aviso-erro">
+<span class="rot">Só existem dois caminhos</span>
+<p><strong>Caminho 1.</strong> O projeto usa bens ou serviços do IFTO. O VRI deve ser descrito
+no plano de trabalho e no projeto básico do projeto, conforme o art. 8º da Resolução
+CONSUP/IFTO nº 187/2023, com planilha de detalhamento de custos.</p>
+<p><strong>Caminho 2.</strong> O projeto não usa bens ou serviços do IFTO, ou se enquadra em
+hipótese de dispensa. É preciso juntar ao processo a <strong>justificativa formal de
+dispensa do VRI</strong>, fundamentada no art. 5º da mesma Resolução.</p>
+<p>Omitir o assunto não é opção. Processo silente sobre o VRI é devolvido.</p>
+</div>
+
+<h2>O que deve constar da justificativa de dispensa</h2>
+<p>A justificativa é documento próprio, assinado, juntado ao processo antes do encaminhamento
+aos controles. Ela precisa demonstrar, de forma concreta e verificável:</p>
+<ol>
+<li>Qual é o objeto do projeto e qual a origem do recurso.</li>
+<li>Que o projeto não emprega bens, espaços, equipamentos ou serviços institucionais que gerem custo ao IFTO, ou em que hipótese de dispensa ele se enquadra.</li>
+<li>Como as atividades serão executadas sem esse emprego, quando for o caso.</li>
+<li>O enquadramento no dispositivo da Resolução CONSUP/IFTO nº 187/2023 que fundamenta a dispensa.</li>
+</ol>
+<p>Justificativa genérica, que apenas afirme a ausência de uso sem demonstrar como, é
+devolvida. O parâmetro é: alguém que não conhece o projeto consegue verificar a afirmação
+lendo apenas o documento?</p>
+<h2>Não confundir com o ressarcimento à fundação</h2>
+<p>São valores distintos, com naturezas opostas, e a confusão entre eles é frequente.</p>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Valor de Ressarcimento Institucional</th>
+<th>Custos operacionais da fundação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quem recebe</td>
+<td>O IFTO</td>
+<td>A fundação de apoio</td>
+</tr>
+<tr>
+<td>Por quê</td>
+<td>Uso de bens e serviços do Instituto</td>
+<td>Custos operacionais da fundação, efetivamente demonstrados</td>
+</tr>
+<tr>
+<td>Limite</td>
+<td>Conforme a Res. CONSUP/IFTO nº 187/2023</td>
+<td>Não superior a 15% do instrumento pactuado</td>
+</tr>
+<tr>
+<td>Base</td>
+<td>Res. CONSUP/IFTO nº 187/2023, art. 8º</td>
+<td>Res. CONSUP/IFTO nº 310/2024, art. 44</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="aviso aviso-alerta">
+<span class="rot">Verificação de consistência</span>
+<p>Confira se os dois valores estão discriminados separadamente no plano de trabalho. Plano
+de trabalho que traz apenas um percentual global, sem separar o ressarcimento ao IFTO do
+ressarcimento à fundação, não atende ao art. 6º, V, e volta para correção.</p>
+</div></section><section class="pagina" id="p-documentacao-referencia-vedacoes"><h1>Vedações</h1><p class="chamada">Treze vedações expressas. O descumprimento pode acarretar responsabilização administrativa, civil e penal, e não é sanado por autorização posterior.</p><p>Todas as vedações abaixo constam da Resolução CONSUP/IFTO nº 310/2024 e se aplicam aos
+projetos executados com fundação de apoio.</p>
+<h2>Vedações quanto ao uso do instrumento</h2>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th>Vedação</th>
+<th>Dispositivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Utilização de contrato ou convênio para arrecadação de receitas ou execução de despesas desvinculadas de seu objeto</td>
+<td>Art. 61, I</td>
+</tr>
+<tr>
+<td>Utilização de fundos de apoio institucional da fundação de apoio ou mecanismos similares para execução direta de projetos</td>
+<td>Art. 61, II</td>
+</tr>
+<tr>
+<td>Pagamento pelo IFTO de débitos contraídos pelas fundações de apoio, ou responsabilidade a qualquer título em relação ao pessoal por ela contratado</td>
+<td>Art. 62</td>
+</tr>
+<tr>
+<td>Utilização de fundação de apoio para contratação de pessoal desvinculado de projeto específico, para atender necessidade de caráter permanente do IFTO</td>
+<td>Art. 15</td>
+</tr>
+<tr>
+<td>Celebração de instrumento com objeto genérico desvinculado de projeto específico</td>
+<td>Art. 2º, XIII</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>Vedações quanto à equipe</h2>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th>Vedação</th>
+<th>Dispositivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Participação de familiares do coordenador que não sejam servidores efetivos, salvo processo seletivo isonômico prévio</td>
+<td>Art. 17</td>
+</tr>
+<tr>
+<td>Equipe com menos de dois terços de pessoas vinculadas ao IFTO, ressalvadas as exceções previstas</td>
+<td>Art. 14</td>
+</tr>
+<tr>
+<td>Participação de servidor sem autorização da chefia imediata</td>
+<td>Art. 14, § 1º</td>
+</tr>
+<tr>
+<td>Prejuízo ao cumprimento das atribuições contratuais, estatutárias e regulares do servidor perante o IFTO</td>
+<td>Art. 28</td>
+</tr>
+<tr>
+<td>Redução de carga horária de aula nos cursos regulares em função do envolvimento em projetos vinculados a recebimento de bolsa</td>
+<td>Art. 26</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>Vedações quanto a bolsas</h2>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th>Vedação</th>
+<th>Dispositivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bolsa de ensino para cumprimento de atividades regulares de magistério de ensino técnico, de graduação e de pós-graduação</td>
+<td>Art. 61, III, e art. 36, III</td>
+</tr>
+<tr>
+<td>Bolsa a servidor a título de retribuição pelo desempenho de funções comissionadas</td>
+<td>Art. 61, IV</td>
+</tr>
+<tr>
+<td>Bolsa concomitante com pagamento pela prestação de serviços de pessoa física ou jurídica com a mesma finalidade</td>
+<td>Art. 36, I</td>
+</tr>
+<tr>
+<td>Bolsa para atividades remuneradas com Gratificação por Encargo de Curso ou Concurso</td>
+<td>Art. 36, II</td>
+</tr>
+<tr>
+<td>Bolsa para participação nos Conselhos das Fundações</td>
+<td>Art. 36, IV</td>
+</tr>
+<tr>
+<td>Concessão simultânea de mais de uma bolsa por projeto ao mesmo beneficiário</td>
+<td>Art. 36, V, e art. 25</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="aviso aviso-erro">
+<span class="rot">Duas vedações frequentemente esquecidas</span>
+<p>A vedação de bolsa para participação nos Conselhos das Fundações e a vedação de acúmulo
+de mais de uma bolsa por projeto ao mesmo beneficiário costumam passar despercebidas na
+montagem do plano de trabalho e são apontamento recorrente em auditoria.</p>
+</div>
+
+<h2>Teto remuneratório</h2>
+<p>A soma da remuneração, das gratificações e das bolsas não pode, em qualquer hipótese,
+exceder o maior valor mensal recebido por servidor público federal, nos termos do art. 31 e
+do art. 37, XI, da Constituição Federal. Este limite não comporta exceção, autorização ou
+compensação posterior.</p></section><section class="pagina" id="p-documentacao-referencia-erros"><h1>O que trava o processo</h1><p class="chamada">Os motivos recorrentes de devolução, com a providência que evita cada um. Ler esta página antes de começar economiza mais tempo do que qualquer outra.</p><h2>Os dez motivos mais comuns</h2>
+<ol class="passos">
+<li><strong>Credenciamento da fundação vencido</strong>
+
+O credenciamento no MEC e no MCTI, ou a autorização do Conselho Superior para o exercício,
+está fora de validade. Contamina a dispensa de licitação e derruba o processo inteiro.
+
+<em>Providência:</em> verificar na etapa 1, antes de qualquer documento.
+</li>
+<li><strong>Plano de trabalho incompleto</strong>
+
+Falta um ou mais dos nove elementos do art. 6º, V. Os mais esquecidos são os indicadores,
+a discriminação dos ressarcimentos e a carga horária de cada membro da equipe.
+
+<em>Providência:</em> conferir item a item contra a lista da etapa 4 antes de assinar.
+</li>
+<li><strong>Objeto genérico</strong>
+
+Descrição vaga, que não permite identificar o que exatamente será entregue. É vedado
+contratar objeto genérico desvinculado de projeto específico.
+
+<em>Providência:</em> escrever o objeto de modo que um terceiro consiga verificar, ao final, se foi ou não cumprido.
+</li>
+<li><strong>Equipe fora da proporção de dois terços</strong>
+
+Descoberto tarde, obriga a refazer plano de trabalho, plano de aplicação e plano de
+desembolso.
+
+<em>Providência:</em> calcular a proporção antes de convidar a equipe, na etapa 1.
+</li>
+<li><strong>Silêncio sobre o VRI</strong>
+
+O processo não descreve o Valor de Ressarcimento Institucional nem apresenta justificativa
+de dispensa.
+
+<em>Providência:</em> decidir entre os dois caminhos descritos na página do <a href="#p-documentacao-referencia-vri">VRI</a> e juntar o documento correspondente.
+</li>
+<li><strong>Certidão vencida na data da assinatura</strong>
+
+Estava válida quando foi juntada, venceu durante a tramitação.
+
+<em>Providência:</em> reconferir todas as certidões imediatamente antes de encaminhar aos controles e novamente antes de assinar.
+</li>
+<li><strong>Coordenador e fiscal na mesma pessoa</strong>
+
+Descumpre a segregação de funções.
+
+<em>Providência:</em> definir as duas pessoas ainda na etapa 1 e emitir as duas portarias na etapa 6.
+</li>
+<li><strong>Divergência entre SUAP e SEI</strong>
+
+Os valores do plano de aplicação no SUAP não batem com os do plano de trabalho no SEI.
+
+<em>Providência:</em> usar a tabela de conferência da etapa 2 antes de enviar o projeto no SUAP.
+</li>
+<li><strong>Custos operacionais da fundação acima de quinze por cento</strong>
+
+O percentual pactuado excede o limite do art. 44, ou não vem acompanhado da planilha que o
+demonstra.
+
+<em>Providência:</em> exigir da fundação a planilha demonstrativa junto com a proposta, no bloco D.
+</li>
+<li><strong>Encaminhamento à Procuradoria com processo incompleto</strong>
+
+Feito na esperança de ganhar tempo, resulta em devolução e retorno ao fim da fila.
+
+<em>Providência:</em> executar a conferência final da etapa 5 antes de encaminhar.
+</li>
+</ol>
+<h2>Erros de fundamentação normativa</h2>
+<div class="aviso aviso-erro">
+<span class="rot">Citação de norma revogada</span>
+<p>Checklists antigos em circulação no IFTO ainda citam a <strong>Lei nº 8.666/1993</strong>
+para os documentos de habilitação jurídica do contratante. Aquela lei foi revogada pela Lei
+nº 14.133/2021 e não pode fundamentar contratações atuais. Use a Lei nº 14.133/2021,
+notadamente os arts. 62 e 66 para habilitação jurídica e os arts. 68 e 69 para regularidade
+fiscal e trabalhista. Se o modelo que você recebeu cita a Lei nº 8.666/1993, corrija antes
+de juntar ao processo.</p>
+</div>
+
+<div class="aviso aviso-alerta">
+<span class="rot">Remissão desatualizada na própria Resolução nº 310/2024</span>
+<p>O art. 44 remete à Portaria Interministerial nº 424/2016, editada para regulamentar o
+Decreto nº 6.170/2007, revogado pelo Decreto nº 11.531/2023. O limite de quinze por cento
+permanece exigível por força do próprio art. 44, mas convém registrar a circunstância no
+parecer técnico enquanto a Resolução não for revista.</p>
+</div>
+
+<div class="aviso aviso-alerta">
+<span class="rot">Erro material no art. 60</span>
+<p>O texto publicado grafa "120 (trinta) dias corridos". Prevalece o algarismo, cento e
+vinte dias corridos, coerente com o art. 58 do Decreto nº 9.283/2018, ao qual o dispositivo
+remete.</p>
+</div>
+
+<h2>Erros de gestão de prazo</h2>
+<ul>
+<li><strong>Prometer prazo ao financiador sem consultar o calendário do CONSUP.</strong> A ratificação depende de pauta e é o maior gargalo do cronograma.</li>
+<li><strong>Deixar o bloco D para o fim.</strong> É documentação de terceiro e o campus não controla o tempo de resposta.</li>
+<li><strong>Requerer prorrogação faltando menos de trinta dias.</strong> Um aditivo percorre novamente modelagem, análise jurídica e assinatura.</li>
+<li><strong>Não providenciar o cadastro de usuário externo no SEI com antecedência.</strong> A liberação não é imediata e trava a assinatura no último dia.</li>
+</ul></section><section class="pagina" id="p-documentacao-referencia-faq"><h1>Perguntas frequentes</h1><p class="chamada">Dúvidas que chegam com mais frequência à Diretoria, respondidas de forma direta.</p><h2>Sobre o enquadramento</h2>
+<p><strong>O projeto é pequeno. Posso simplificar o processo?</strong>
+Não. O rito não varia conforme o valor. Contratação de fundação de apoio exige aprovação
+colegiada e análise jurídica independentemente do montante, por força dos arts. 7º e 8º da
+Resolução CONSUP/IFTO nº 310/2024.</p>
+<p><strong>O parceiro quer contratar um curso do IFTO. Faço um contrato de prestação de serviços?</strong>
+Não. Trata-se de projeto de extensão com gestão administrativa e financeira por fundação de
+apoio. Ver <a href="#p-documentacao-inicio-quando-usar">Quando este guia se aplica</a>.</p>
+<p><strong>O recurso vem de TED. Preciso de contrato com a fundação mesmo assim?</strong>
+Sim, se a execução for feita com apoio da fundação. O TED traz o recurso; a contratação da
+fundação é processo distinto e posterior.</p>
+<h2>Sobre a equipe</h2>
+<p><strong>Posso incluir na equipe pessoas de fora do IFTO?</strong>
+Sim, desde que ao menos dois terços da equipe sejam pessoas vinculadas ao IFTO.
+Participantes externos vinculados à fundação de apoio não entram no cálculo (art. 14).</p>
+<p><strong>Meu cônjuge é servidor efetivo do IFTO e tem competência técnica para o projeto. Pode participar?</strong>
+A vedação do art. 17 alcança familiares do coordenador que não sejam servidores efetivos.
+Sendo servidor efetivo, a vedação não incide, mas registre a situação de forma transparente
+no processo e observe que o fiscal tem o dever de fiscalizar a composição da equipe quanto a
+cônjuges e parentes até o terceiro grau (art. 55, III).</p>
+<p><strong>Sou docente em dedicação exclusiva. Posso receber bolsa?</strong>
+Sim. A bolsa a docente em dedicação exclusiva não tem limite de carga horária, atendido o
+art. 21, III, da Lei nº 12.772/2012 (art. 23). Já a retribuição pecuniária tem limite de 8
+horas semanais ou 416 horas anuais (art. 39).</p>
+<p><strong>Posso acumular duas bolsas no mesmo projeto?</strong>
+Não. É vedada a concessão simultânea de mais de uma bolsa por projeto ao mesmo beneficiário
+(art. 36, V, e art. 25).</p>
+<h2>Sobre valores</h2>
+<p><strong>Qual o limite de custos operacionais da fundação?</strong>
+Não superior a quinze por cento do instrumento pactuado, efetivamente demonstrados com base
+em metodologia própria (art. 44).</p>
+<p><strong>O VRI é o mesmo que os custos operacionais da fundação?</strong>
+Não. São valores distintos, com destinatários distintos. Ver a página do
+<a href="#p-documentacao-referencia-vri">VRI</a>.</p>
+<p><strong>Preciso alterar rubricas durante a execução. Como faço?</strong>
+Até vinte por cento das rubricas, com justificativa prévia do coordenador, sem necessidade
+de anuência prévia (art. 6º, § 4º). Acima disso, exige aditivo, com nova tramitação.</p>
+<h2>Sobre prazos e sistemas</h2>
+<p><strong>Quanto tempo leva o processo do início ao contrato assinado?</strong>
+Cerca de 47 dias úteis nas etapas sob controle do campus, mais o tempo da Procuradoria e do
+calendário do CONSUP. Planeje com pelo menos quatro meses de antecedência.</p>
+<p><strong>Cadastrei no SUAP. Preciso abrir processo no SEI também?</strong>
+Sim. São registros complementares e obrigatórios, com finalidades diferentes. Ver a
+comparação em <a href="#p-documentacao-inicio-fluxo">Visão geral do fluxo</a>.</p>
+<p><strong>O representante da fundação precisa assinar no SEI. Como habilitar?</strong>
+Ele deve se cadastrar como usuário externo em
+<a href="https://sei.ifto.edu.br/site-sei/">https://sei.ifto.edu.br/site-sei/</a>, baixar o Termo de
+Declaração de Concordância e Veracidade e enviar a documentação para
+<a href="mailto:sei@ifto.edu.br">sei@ifto.edu.br</a>. Providencie com
+antecedência, porque a liberação não é imediata.</p>
+<p><strong>Enviei o projeto no SUAP e preciso corrigir. Consigo?</strong>
+Uma vez enviado, o projeto não retorna automaticamente ao proponente para edição. Confira
+antes de enviar.</p>
+<h2>Sobre pendências</h2>
+<p><strong>Tenho relatório atrasado de um projeto anterior. Isso me impede de submeter outro?</strong>
+Sim. O coordenador em débito quanto às obrigações do art. 53 não poderá apresentar nem ter
+aprovado novo projeto até regularizar a situação (art. 53, § 1º).</p>
+<p><strong>Não encontrei minha dúvida aqui.</strong>
+Escreva para <a href="mailto:relacoesinstitucionais@ifto.edu.br">relacoesinstitucionais@ifto.edu.br</a>. Dúvidas
+recorrentes são incorporadas a esta página.</p></section><section class="pagina" id="p-documentacao-referencia-glossario"><h1>Glossário</h1><p class="chamada">Termos e siglas que aparecem no processo, definidos de forma curta.</p><p><strong>Bloco A, B, C, D, E</strong>
+Divisão do checklist por responsável, adotada neste guia para permitir trabalho em paralelo.</p>
+<p><strong>CONSUP</strong>
+Conselho Superior do IFTO. Ratifica os projetos até a implementação do COEPE.</p>
+<p><strong>COEPE</strong>
+Conselho de Ensino, Pesquisa e Extensão. Instância prevista para aprovar os projetos; até
+sua implementação, a competência é exercida pelo CONSUP (art. 8º, § 1º).</p>
+<p><strong>Coordenador do projeto</strong>
+Servidor do IFTO designado para promover a execução direta das atividades e o controle
+técnico do plano de trabalho (art. 52).</p>
+<p><strong>Custos operacionais</strong>
+Valor ressarcido à fundação de apoio pelos custos que ela efetivamente demonstra, limitado a
+quinze por cento do instrumento pactuado (art. 44).</p>
+<p><strong>Dispensa de licitação</strong>
+Contratação direta sem procedimento licitatório. Para fundação de apoio, o fundamento é o
+art. 75, XV, da Lei nº 14.133/2021.</p>
+<p><strong>DREI</strong>
+Diretoria de Relações Institucionais, vinculada à Pró-reitoria de Extensão do IFTO.</p>
+<p><strong>Estudo Preliminar</strong>
+Documento que demonstra a necessidade da contratação e fundamenta a solução escolhida.</p>
+<p><strong>Fiscal do contrato</strong>
+Servidor designado em instrumento próprio para garantir a segregação de funções, com as
+atribuições do art. 55.</p>
+<p><strong>Fundação de apoio</strong>
+Entidade de direito privado sem fins lucrativos, credenciada no MEC e no MCTI, que dá apoio a
+projetos de ensino, pesquisa, extensão, desenvolvimento institucional, científico e
+tecnológico e de estímulo à inovação.</p>
+<p><strong>Manifestação referencial</strong>
+Parecer jurídico que cobre matérias idênticas e recorrentes, dispensando análise caso a caso,
+desde que a área técnica ateste expressamente o amoldamento do caso concreto.</p>
+<p><strong>Plano de trabalho</strong>
+Documento que detalha objeto, prazo, metas, indicadores, resultados, equipe, cronograma,
+bolsas, recursos e ressarcimentos. Precisa conter os nove elementos do art. 6º, V.</p>
+<p><strong>Plano de aplicação</strong>
+No SUAP, resumo do valor a ser desembolsado por elemento de despesa.</p>
+<p><strong>Plano de desembolso</strong>
+No SUAP, detalhamento dos meses em que os pagamentos ocorrerão.</p>
+<p><strong>Projeto Básico</strong>
+Documento que descreve o objeto a ser contratado com precisão suficiente para a contratação.
+Neste processo existem dois: o Projeto Básico de Extensão, do objeto acadêmico, e o Projeto
+Básico de contratação da fundação de apoio.</p>
+<p><strong>Prestação de contas</strong>
+Conjunto de demonstrativos e relatórios apresentado pela fundação em até sessenta dias
+corridos do encerramento do prazo de execução (art. 58).</p>
+<p><strong>SEI</strong>
+Sistema Eletrônico de Informações. Onde o processo administrativo formal existe.</p>
+<p><strong>SUAP</strong>
+Sistema Unificado de Administração Pública. Onde o projeto existe como registro acadêmico e
+gerencial.</p>
+<p><strong>TED</strong>
+Termo de Execução Descentralizada. Instrumento de descentralização de créditos orçamentários
+entre órgãos e entidades federais, regido pelo Decreto nº 10.426/2020.</p>
+<p><strong>Tripartite</strong>
+Modalidade em que o financiador externo repassa recursos diretamente à conta específica na
+fundação de apoio, exigindo declaração de anuência expressa do Reitor (art. 12).</p>
+<p><strong>VRI</strong>
+Valor de Ressarcimento Institucional, devido ao IFTO pela utilização de seus bens e serviços,
+disciplinado pela Resolução CONSUP/IFTO nº 187/2023.</p></section><section class="pagina" id="p-documentacao-referencia-referencias"><h1>Referências</h1><p class="chamada">Normas e fontes usadas neste guia, com link direto para o texto oficial.</p><h2>Normas federais</h2>
+<p><strong>Lei nº 8.958, de 20 de dezembro de 1994.</strong> Dispõe sobre as relações entre as instituições
+federais de ensino superior e de pesquisa científica e tecnológica e as fundações de apoio.
+<a href="https://www.planalto.gov.br/ccivil_03/leis/l8958.htm">Texto oficial</a></p>
+<p><strong>Lei nº 11.788, de 25 de setembro de 2008.</strong> Dispõe sobre o estágio de estudantes.
+<a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11788.htm">Texto oficial</a></p>
+<p><strong>Lei nº 12.772, de 28 de dezembro de 2012.</strong> Plano de Carreiras e Cargos de Magistério
+Federal.
+<a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12772.htm">Texto oficial</a></p>
+<p><strong>Lei nº 14.133, de 1º de abril de 2021.</strong> Lei de Licitações e Contratos Administrativos.
+Fundamenta a dispensa de licitação para contratação de fundação de apoio (art. 75, XV) e a
+análise jurídica obrigatória (art. 53, § 4º). Revogou a Lei nº 8.666/1993.
+<a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm">Texto oficial</a></p>
+<p><strong>Lei nº 10.973, de 2 de dezembro de 2004.</strong> Dispõe sobre incentivos à inovação e à pesquisa
+científica e tecnológica no ambiente produtivo.
+<a href="https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.973.htm">Texto oficial</a></p>
+<p><strong>Decreto nº 7.423, de 31 de dezembro de 2010.</strong> Regulamenta a Lei nº 8.958/1994.
+<a href="https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2010/decreto/d7423.htm">Texto oficial</a></p>
+<p><strong>Decreto nº 8.241, de 21 de maio de 2014.</strong> Aquisições e contratações realizadas por
+fundação de apoio no âmbito de projetos.
+<a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/decreto/d8241.htm">Texto oficial</a></p>
+<p><strong>Decreto nº 9.283, de 7 de fevereiro de 2018.</strong> Regulamenta a Lei nº 10.973/2004. O art. 46
+trata do limite de alteração de rubricas e o art. 58 dos prazos de prestação de contas.
+<a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/decreto/d9283.htm">Texto oficial</a></p>
+<p><strong>Decreto nº 10.426, de 16 de julho de 2020.</strong> Descentralização de créditos entre órgãos e
+entidades federais mediante Termo de Execução Descentralizada.
+<a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/decreto/d10426.htm">Texto oficial</a></p>
+<p><strong>Decreto nº 11.531, de 16 de maio de 2023.</strong> Convênios e contratos de repasse relativos a
+transferências de recursos da União, e parcerias sem transferência de recursos. Revogou o
+Decreto nº 6.170/2007.
+<a href="https://antigo.mctic.gov.br/mctic/opencms/legislacao/decretos/Decreto_n_11531_de_16052023.html">Texto oficial</a></p>
+<p><strong>Portaria Conjunta MGI/MF/CGU nº 33, de 30 de agosto de 2023, e Portaria SEGES/MGI
+nº 1.605, de 14 de março de 2024.</strong> Normas complementares ao Decreto nº 11.531/2023.
+<a href="https://www.gov.br/transferegov/pt-br/legislacao/decretos">Legislação de transferências da União</a></p>
+<p><strong>Orientação Normativa AGU nº 55, de 23 de maio de 2014, e Portaria PGF nº 262, de 3 de
+maio de 2017.</strong> Disciplinam a manifestação jurídica referencial.</p>
+<h2>Normas do IFTO</h2>
+<p><strong>Resolução CONSUP/IFTO nº 310, de 19 de junho de 2024.</strong> Aprova o Regulamento sobre normas
+gerais para celebração de contratos ou convênios entre o IFTO e fundações de apoio e para
+concessão de bolsas a servidores. É a norma central deste guia. Vigência a partir de 10 de
+setembro de 2024. Revogou a Resolução nº 20/2015/CONSUP/IFTO.
+<a href="https://fapto.org.br/Files/Documentos/2024/54552501f6694ec546290109e862a9ee.pdf">Texto integral</a></p>
+<p><strong>Resolução CONSUP/IFTO nº 187, de 28 de fevereiro de 2023.</strong> Disciplina o Valor de
+Ressarcimento Institucional.
+<a href="https://portal.ifto.edu.br/ifto/colegiados/consup/documentos-aprovados/regulamentos/extensao">Regulamentos de extensão do IFTO</a></p>
+<p><strong>Regimento Geral do IFTO</strong>, aprovado pela Resolução nº 67/2019/CONSUP/IFTO, de 12 de
+novembro de 2019. Competências da DREI (art. 104), da CRAI (art. 105), da Coordenação de
+Supervisão de Contratos (art. 50) e do Reitor (art. 22, III).
+<a href="https://portal.ifto.edu.br/ifto/colegiados/consup/documentos-aprovados/regimentos/regimento-geral-do-ifto/regimento-geral-do-ifto.pdf">Texto integral</a></p>
+<h2>Sistemas e portais</h2>
+<ul>
+<li><strong>SUAP:</strong> <a href="https://suap.ifto.edu.br/">https://suap.ifto.edu.br/</a></li>
+<li><strong>SEI:</strong> <a href="https://sei.ifto.edu.br/">https://sei.ifto.edu.br/</a></li>
+<li><strong>SEI, acesso de usuário externo:</strong> <a href="https://sei.ifto.edu.br/site-sei/">https://sei.ifto.edu.br/site-sei/</a></li>
+<li><strong>Diretoria de Relações Institucionais:</strong> <a href="https://portal.ifto.edu.br/ifto/reitoria/pro-reitorias/proex/relacoes-institucionais">https://portal.ifto.edu.br/ifto/reitoria/pro-reitorias/proex/relacoes-institucionais</a></li>
+</ul>
+<h2>Observações sobre a base normativa</h2>
+<div class="aviso aviso-alerta">
+<span class="rot">Pontos que exigem atenção do leitor</span>
+<p>O art. 44 da Resolução CONSUP/IFTO nº 310/2024 remete à Portaria Interministerial
+nº 424/2016, editada para regulamentar o Decreto nº 6.170/2007, hoje revogado pelo Decreto
+nº 11.531/2023. O limite de quinze por cento permanece exigível por força do próprio art. 44.</p>
+<p>O art. 60 da mesma Resolução apresenta erro material na grafia por extenso, escrevendo
+"120 (trinta) dias corridos". Prevalece o algarismo.</p>
+<p>Checklists antigos em circulação citam a Lei nº 8.666/1993 para habilitação jurídica.
+Aquela lei foi revogada pela Lei nº 14.133/2021 e não fundamenta contratações atuais.</p>
+</div></section><section class="pagina" id="p-documentacao-referencia-como-editar"><h1>Como editar este guia</h1><p class="chamada">Todo o conteúdo está em arquivos de texto simples. Você corrige pelo navegador, sem instalar nada, e o site se reconstrói sozinho em poucos minutos.</p><h2>O princípio</h2>
+<p>Este guia não tem banco de dados nem painel administrativo. Ele é um conjunto de arquivos de
+texto guardados no GitHub. Quando você salva uma alteração, o site é reconstruído
+automaticamente e a mudança aparece em dois a três minutos.</p>
+<p>Isso significa duas coisas boas. A primeira é que qualquer pessoa autorizada corrige o guia
+em poucos minutos. A segunda é que todo o histórico fica registrado: quem mudou, o que
+mudou e quando.</p>
+<h2>Editar uma página de texto</h2>
+<ol class="passos">
+<li><strong>Abra o repositório no GitHub</strong>
+
+Entre no repositório do guia com a sua conta. Você precisa ter permissão de escrita; se não
+tiver, peça à DREI.
+</li>
+<li><strong>Localize o arquivo da página</strong>
+
+As páginas ficam na pasta <code>documentacao/</code>, organizadas em três subpastas que
+correspondem às seções do menu:
+
+<ul>
+<li><code>documentacao/inicio/</code> para "Antes de começar"</li>
+<li><code>documentacao/etapas/</code> para o "Passo a passo"</li>
+<li><code>documentacao/referencia/</code> para "Consulta rápida" e "Referência"</li>
+</ul>
+
+
+A página de apresentação é o arquivo <code>index.md</code>, na raiz.</li>
+<li><strong>Clique no ícone de lápis</strong>
+
+Fica no canto superior direito do arquivo, com a legenda "Edit this file".
+</li>
+<li><strong>Altere o texto</strong>
+
+O texto usa Markdown, uma notação simples. Veja a tabela mais abaixo. Não mexa no bloco
+entre as linhas de três traços no topo do arquivo, exceto para mudar o título.
+</li>
+<li><strong>Salve</strong>
+
+Clique em "Commit changes". Escreva uma frase curta dizendo o que mudou, por exemplo
+"Atualiza prazo do CONSUP". Confirme.
+</li>
+<li><strong>Aguarde de dois a três minutos</strong>
+
+Recarregue o site. A alteração estará no ar.
+</li>
+</ol>
+<h2>Cadastrar um documento modelo do SEI</h2>
+<p>Esta é a edição mais frequente e a mais útil. Sempre que um processo for concluído com
+sucesso, registre os números dos documentos para que os próximos coordenadores partam de
+algo pronto.</p>
+<p>Abra o arquivo <code>_data/documentos.yml</code>, localize o item pelo nome e preencha o
+campo <code>sei_modelo</code> entre as aspas.</p>
+<p><code>yaml
+      - nome: Plano de Trabalho
+        base: Res. CONSUP/IFTO nº 310/2024, art. 6º, V
+        quem: Coordenador do projeto
+        sei_modelo: "3273001"          # era ""
+        obs: &gt;-
+          Precisa conter os nove elementos do inciso V.</code></p>
+<p>Salve. O número passa a aparecer em verde no checklist e na tabela de modelos, no lugar de
+"a definir".</p>
+<p>Para registrar um processo inteiro como referência, edite a tabela da página
+<code>documentacao/referencia/modelos-sei.md</code>, substituindo os campos "a definir".</p>
+<h2>Acrescentar um documento ao checklist</h2>
+<p>No mesmo arquivo <code>_data/documentos.yml</code>, copie um item inteiro e cole logo abaixo,
+mantendo exatamente os mesmos espaços à esquerda. Depois altere os campos.</p>
+<p><code>yaml
+      - nome: Nome do documento como aparece no SEI
+        base: Dispositivo que fundamenta a exigência
+        quem: Quem elabora ou fornece
+        sei_modelo: ""
+        obs: &gt;-
+          Orientação prática, em uma ou duas frases.
+        critico: true</code></p>
+<div class="aviso aviso-alerta">
+<span class="rot">A indentação importa</span>
+<p>Em arquivos <code>.yml</code>, os espaços à esquerda definem a estrutura. Use sempre
+espaços, nunca tabulação, e mantenha o mesmo alinhamento dos itens vizinhos. Se o site parar
+de atualizar depois de uma edição, quase sempre é isso.</p>
+</div>
+
+<p>O campo <code>critico: true</code> destaca o item em vermelho e adiciona o selo "reprova o
+processo". Reserve-o para o que efetivamente derruba o processo na análise jurídica. Se o
+item não for crítico, apague essa linha inteira.</p>
+<h2>Acrescentar uma página nova</h2>
+<ol class="passos">
+<li><strong>Crie o arquivo</strong>
+
+Na pasta adequada, use o botão "Add file" e depois "Create new file". Dê um nome com letras
+minúsculas e hifens, terminando em <code>.md</code>. Por exemplo:
+<code>documentacao/referencia/modelo-de-oficio.md</code>.
+</li>
+<li><strong>Comece pelo cabeçalho</strong>
+
+As quatro primeiras linhas precisam ser exatamente neste formato:
+
+<code>---
+title: Modelo de ofício à fundação
+secao: Consulta rápida
+resumo: Texto curto que aparece em destaque abaixo do título.
+---</code>
+</li>
+<li><strong>Escreva o conteúdo abaixo do cabeçalho</strong>
+</li>
+<li><strong>Inclua a página no menu</strong>
+
+Sem isso, a página existe mas ninguém a encontra. Abra <code>_data/nav.yml</code> e
+acrescente o item na seção desejada:
+
+<code>yaml
+    - titulo: Modelo de ofício à fundação
+      url: /documentacao/referencia/modelo-de-oficio/</code>
+
+A <code>url</code> é o caminho do arquivo sem a extensão <code>.md</code>, com barra no fim.
+</li>
+</ol>
+<h2>Notação de texto</h2>
+<div class="tabela-rolavel">
+<table>
+<thead>
+<tr>
+<th>Para obter</th>
+<th>Escreva</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Título de seção</td>
+<td><code>## Título</code></td>
+</tr>
+<tr>
+<td>Subtítulo</td>
+<td><code>### Subtítulo</code></td>
+</tr>
+<tr>
+<td><strong>Negrito</strong></td>
+<td><code>**texto**</code></td>
+</tr>
+<tr>
+<td><em>Itálico</em></td>
+<td><code>_texto_</code></td>
+</tr>
+<tr>
+<td>Lista simples</td>
+<td><code>- item</code> no início da linha</td>
+</tr>
+<tr>
+<td>Lista numerada</td>
+<td><code>1. item</code> no início da linha</td>
+</tr>
+<tr>
+<td>Link</td>
+<td><code>[texto visível](https://endereco)</code></td>
+</tr>
+<tr>
+<td>Link para outra página do guia</td>
+<td><code>[texto](#p-documentacao-etapas-2-suap)</code></td>
+</tr>
+<tr>
+<td>Tabela</td>
+<td>linhas separadas por <code>\|</code>, com uma linha de <code>\|---\|---\|</code> abaixo do cabeçalho</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2>Caixas de aviso</h2>
+<p>Copie o bloco correspondente e troque o texto.</p>
+<p>```html</p>
+<div class="aviso aviso-info">
+<span class="rot">Título do aviso</span>
+<p>Informação complementar, em tom neutro.</p>
+</div>
+<p>```</p>
+<p>Troque a segunda classe conforme o tom desejado:</p>
+<ul>
+<li><code>aviso-info</code>, azul, para informação complementar.</li>
+<li><code>aviso-ok</code>, verde, para boa prática ou atalho legítimo.</li>
+<li><code>aviso-alerta</code>, amarelo, para cuidado que evita retrabalho.</li>
+<li><code>aviso-erro</code>, vermelho, para o que derruba o processo.</li>
+</ul>
+<h2>Mudar títulos, contatos e endereços</h2>
+<p>Estão todos no arquivo <code>_config.yml</code>, na raiz. Ali você altera o título do guia, o
+nome do setor, o endereço de e-mail, a versão e os endereços do SUAP e do SEI. Depois de
+alterar o <code>_config.yml</code>, a reconstrução leva um pouco mais de tempo.</p>
+<h2>Publicar o site pela primeira vez</h2>
+<ol class="passos">
+<li><strong>Crie o repositório</strong>
+
+No GitHub, crie um repositório novo. Sugestão de nome: <code>guia-fundacao-apoio</code>.
+</li>
+<li><strong>Envie os arquivos</strong>
+
+Use "Add file" e depois "Upload files", arrastando todo o conteúdo da pasta do guia.
+</li>
+<li><strong>Ative o GitHub Pages</strong>
+
+Vá em "Settings", depois "Pages". Em "Source", escolha "Deploy from a branch", selecione a
+branch <code>main</code> e a pasta <code>/ (root)</code>. Salve.
+</li>
+<li><strong>Ajuste o endereço no <code>_config.yml</code></strong>
+
+Se o usuário do GitHub for <code>drei-ifto</code> e o repositório se chamar
+<code>guia-fundacao-apoio</code>, o site sairá em
+<code>https://drei-ifto.github.io/guia-fundacao-apoio/</code>. Então:
+
+<code>yaml
+baseurl: "/guia-fundacao-apoio"
+url: "https://drei-ifto.github.io"</code>
+
+Se o nome do repositório for diferente, o <code>baseurl</code> muda junto. Errar esse campo
+é o motivo mais comum de o site aparecer sem formatação.
+</li>
+<li><strong>Aguarde a primeira publicação</strong>
+
+A primeira construção leva alguns minutos. O endereço aparece na própria página "Pages".
+</li>
+</ol>
+<div class="aviso aviso-info">
+<span class="rot">Se algo der errado</span>
+<p>Na aba "Actions" do repositório aparece o registro de cada tentativa de construção. Uma
+marca vermelha indica erro, e clicando nela você vê a linha e o arquivo que causaram o
+problema. Na quase totalidade dos casos é indentação em arquivo <code>.yml</code> ou um
+cabeçalho de página sem as linhas de três traços.</p>
+</div>
+
+<h2>Boas práticas de manutenção</h2>
+<ul>
+<li><strong>Registre o motivo da mudança</strong> na mensagem de commit. Daqui a um ano, será a única pista do porquê.</li>
+<li><strong>Atualize a versão</strong> no <code>_config.yml</code> quando houver mudança relevante de conteúdo.</li>
+<li><strong>Não apague informação desatualizada sem substituir.</strong> Se uma norma mudou, escreva a nova regra e registre a anterior entre parênteses. O histórico ajuda quem administra processos antigos.</li>
+<li><strong>Prefira corrigir a acrescentar.</strong> Guia que cresce sem parar deixa de ser consultado.</li>
+</ul></section>
+</main></div>
+<footer class="rodape"><div class="rodape-int">
+<div><strong>Diretoria de Relações Institucionais (DREI)</strong><br>
+Pró-reitoria de Extensão · Instituto Federal do Tocantins<br>relacoesinstitucionais@ifto.edu.br</div>
+<div><strong>Versão</strong><br>1.0 · revisão 2026</div>
+</div><div class="rodape-nota">Em caso de divergência entre este guia e a norma citada,
+prevalece a norma. Este material não substitui a manifestação da Procuradoria Federal junto
+ao IFTO.</div></footer>
+<script>/* =========================================================
+   Guia DREI/IFTO — comportamento das páginas
+   Sem dependências externas. Funciona no GitHub Pages.
+   ========================================================= */
+(function () {
+  "use strict";
+
+  /* ---- menu lateral no celular ---- */
+  var btn = document.getElementById("menu-btn");
+  var lateral = document.getElementById("lateral");
+  if (btn && lateral) {
+    btn.addEventListener("click", function () {
+      var aberto = lateral.classList.toggle("aberta");
+      btn.setAttribute("aria-expanded", aberto ? "true" : "false");
+    });
+  }
+
+  /* ---- grupos do menu: abre o que contém a página atual ---- */
+  var grupos = document.querySelectorAll(".grupo-tit");
+  grupos.forEach(function (g) {
+    var sub = g.nextElementSibling;
+    if (sub && sub.querySelector("a.ativo")) g.setAttribute("aria-expanded", "true");
+    g.addEventListener("click", function () {
+      var ab = g.getAttribute("aria-expanded") === "true";
+      g.setAttribute("aria-expanded", ab ? "false" : "true");
+    });
+  });
+
+  /* ---- busca no sumário ---- */
+  var campo = document.getElementById("busca");
+  var lista = document.getElementById("busca-res");
+  if (campo && lista) {
+    var paginas = [];
+    document.querySelectorAll(".nav a").forEach(function (a) {
+      paginas.push({ t: a.textContent.trim(), u: a.getAttribute("href") });
+    });
+    var normaliza = function (s) {
+      return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    };
+    var fechar = function () { lista.hidden = true; lista.innerHTML = ""; };
+    campo.addEventListener("input", function () {
+      var q = normaliza(campo.value.trim());
+      if (q.length < 2) return fechar();
+      var achou = paginas.filter(function (p) { return normaliza(p.t).indexOf(q) > -1; });
+      if (!achou.length) {
+        lista.innerHTML = '<li class="vazio">Nada encontrado no sumário.</li>';
+      } else {
+        lista.innerHTML = achou.slice(0, 10).map(function (p) {
+          return '<li><a href="' + p.u + '">' + p.t + "</a></li>";
+        }).join("");
+      }
+      lista.hidden = false;
+    });
+    campo.addEventListener("keydown", function (e) { if (e.key === "Escape") fechar(); });
+    document.addEventListener("click", function (e) {
+      if (!lista.contains(e.target) && e.target !== campo) fechar();
+    });
+  }
+
+  /* ---- progresso do checklist ----
+     A marcação é só de conferência em tela e não fica salva ao
+     fechar a página. Para registro no processo, use o SEI.      */
+  var cks = document.querySelectorAll(".ck");
+  if (cks.length) {
+    var barra = document.getElementById("prog-barra");
+    var texto = document.getElementById("prog-txt");
+    var limpar = document.getElementById("prog-limpar");
+    var atualiza = function () {
+      var m = 0;
+      cks.forEach(function (c) { if (c.checked) m++; });
+      if (barra) barra.style.width = (m / cks.length * 100) + "%";
+      if (texto) texto.textContent = m + " de " + cks.length + " documentos reunidos";
+    };
+    cks.forEach(function (c) { c.addEventListener("change", atualiza); });
+    if (limpar) limpar.addEventListener("click", function () {
+      cks.forEach(function (c) { c.checked = false; });
+      atualiza();
+    });
+    atualiza();
+  }
+})();
+</script></body></html>
