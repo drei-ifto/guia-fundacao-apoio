@@ -1,0 +1,17 @@
+{% comment %}
+  Botões "anterior" e "próximo", derivados de _data/nav.yml.
+  Escrito só com filtros padrão do Liquid, para funcionar no GitHub Pages.
+{% endcomment %}
+{% capture lista_bruta %}{% for g in site.data.nav %}{% if g.itens %}{% for i in g.itens %}{{ i.url }}|{{ i.titulo }};{% endfor %}{% else %}{{ g.url }}|{{ g.titulo }};{% endif %}{% endfor %}{% endcapture %}
+{% assign lista = lista_bruta | split: ";" %}
+{% assign idx = -1 %}
+{% for item in lista %}{% assign partes = item | split: "|" %}{% if partes[0] == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
+{% if idx >= 0 %}
+{% assign i_ant = idx | minus: 1 %}
+{% assign i_prox = idx | plus: 1 %}
+{% assign ultimo = lista | size | minus: 1 %}
+<nav class="paginacao" aria-label="Navegação entre páginas">
+{% if idx > 0 %}{% assign ant = lista[i_ant] | split: "|" %}<a class="pag ant" href="{{ ant[0] | relative_url }}"><span>Anterior</span>{{ ant[1] }}</a>{% else %}<span></span>{% endif %}
+{% if idx < ultimo %}{% assign prox = lista[i_prox] | split: "|" %}<a class="pag prox" href="{{ prox[0] | relative_url }}"><span>Próximo</span>{{ prox[1] }}</a>{% endif %}
+</nav>
+{% endif %}

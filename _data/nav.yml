@@ -1,0 +1,61 @@
+# =============================================================
+#  MENU LATERAL
+#  Para acrescentar uma página: crie o arquivo .md e adicione
+#  aqui um item com "titulo" e "url". A ordem desta lista é a
+#  ordem do menu e também a ordem dos botões "anterior/próximo".
+# =============================================================
+
+- titulo: Apresentação
+  url: /
+
+- titulo: Antes de começar
+  itens:
+    - titulo: Quando este guia se aplica
+      url: /documentacao/inicio/quando-usar/
+    - titulo: Quem faz o quê
+      url: /documentacao/inicio/atores/
+    - titulo: Visão geral do fluxo
+      url: /documentacao/inicio/fluxo/
+    - titulo: Prazos que você precisa saber
+      url: /documentacao/inicio/prazos/
+
+- titulo: Passo a passo
+  itens:
+    - titulo: 1. Origem do fomento
+      url: /documentacao/etapas/1-origem/
+    - titulo: 2. Cadastro no SUAP
+      url: /documentacao/etapas/2-suap/
+    - titulo: 3. Abertura do processo no SEI
+      url: /documentacao/etapas/3-sei/
+    - titulo: 4. Documentos de contratação
+      url: /documentacao/etapas/4-documentos/
+    - titulo: 5. Controles obrigatórios
+      url: /documentacao/etapas/5-controles/
+    - titulo: 6. Assinatura e portarias
+      url: /documentacao/etapas/6-assinatura/
+    - titulo: 7. Execução e prestação de contas
+      url: /documentacao/etapas/7-execucao/
+
+- titulo: Consulta rápida
+  itens:
+    - titulo: Checklist completo
+      url: /documentacao/referencia/checklist/
+    - titulo: Documentos modelo no SEI
+      url: /documentacao/referencia/modelos-sei/
+    - titulo: Valor de Ressarcimento Institucional
+      url: /documentacao/referencia/vri/
+    - titulo: Vedações
+      url: /documentacao/referencia/vedacoes/
+    - titulo: O que trava o processo
+      url: /documentacao/referencia/erros/
+    - titulo: Perguntas frequentes
+      url: /documentacao/referencia/faq/
+
+- titulo: Glossário
+  url: /documentacao/referencia/glossario/
+
+- titulo: Referências
+  url: /documentacao/referencia/referencias/
+
+- titulo: Como editar este guia
+  url: /documentacao/referencia/como-editar/

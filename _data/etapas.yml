@@ -1,0 +1,76 @@
+# =============================================================
+#  ETAPAS DO FLUXO
+#  Alimenta a página "Visão geral do fluxo" e as bolinhas de
+#  progresso no topo das páginas de etapa.
+#  O campo "prazo" é estimativa de gestão da DREI, não prazo legal.
+# =============================================================
+
+- numero: 1
+  titulo: Origem do fomento
+  url: /documentacao/etapas/1-origem/
+  responsavel: Coordenador e DREI
+  produto: Fomento confirmado e instrumento classificado
+  prazo: 5 dias úteis
+  resumo: >-
+    Identificar de onde vem o recurso e confirmar que o caso exige mesmo
+    fundação de apoio, antes de qualquer documento.
+
+- numero: 2
+  titulo: Cadastro no SUAP
+  url: /documentacao/etapas/2-suap/
+  responsavel: Coordenador do projeto
+  produto: Projeto cadastrado e enviado no SUAP
+  prazo: 10 dias úteis
+  resumo: >-
+    Registrar o projeto no módulo correspondente, com equipe, metas, plano de
+    aplicação e plano de desembolso.
+
+- numero: 3
+  titulo: Abertura do processo no SEI
+  url: /documentacao/etapas/3-sei/
+  responsavel: Campus contratante
+  produto: Processo autuado com o checklist juntado
+  prazo: 2 dias úteis
+  resumo: >-
+    Abrir o processo no tipo correto, juntar o checklist e definir quem instrui
+    cada bloco de documentos.
+
+- numero: 4
+  titulo: Documentos de contratação
+  url: /documentacao/etapas/4-documentos/
+  responsavel: Coordenador, Direção-Geral, setor financeiro e fundação
+  produto: Processo integralmente instruído
+  prazo: 20 dias úteis
+  resumo: >-
+    Reunir os cinco blocos do checklist. É a etapa mais longa e a que concentra
+    a maior parte dos atrasos.
+
+- numero: 5
+  titulo: Controles obrigatórios
+  url: /documentacao/etapas/5-controles/
+  responsavel: Procuradoria Federal, CONSUP e Reitoria
+  produto: Parecer jurídico e ratificação colegiada
+  prazo: Prazo dos órgãos de controle
+  resumo: >-
+    Análise jurídica obrigatória e ratificação do projeto no Conselho Superior.
+    Não é possível encurtar, apenas antecipar.
+
+- numero: 6
+  titulo: Assinatura e portarias
+  url: /documentacao/etapas/6-assinatura/
+  responsavel: Autoridade competente e setor de contratos
+  produto: Contrato assinado, publicado e equipe designada
+  prazo: 10 dias úteis
+  resumo: >-
+    Assinatura, publicação, designação de coordenador e fiscal e registro no
+    controle de vigências.
+
+- numero: 7
+  titulo: Execução e prestação de contas
+  url: /documentacao/etapas/7-execucao/
+  responsavel: Coordenador, fiscal e fundação de apoio
+  produto: Relatórios, prestação de contas e parecer final
+  prazo: Toda a vigência
+  resumo: >-
+    Relatórios periódicos, alteração de rubricas dentro do limite legal,
+    prestação de contas e encerramento formal.

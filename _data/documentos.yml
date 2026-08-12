@@ -1,0 +1,357 @@
+# =============================================================
+#  CHECKLIST DE DOCUMENTOS
+#
+#  ESTE É O ARQUIVO QUE VOCÊ MAIS VAI EDITAR.
+#  Ele alimenta o checklist completo, as páginas de cada etapa
+#  e a tabela de documentos modelo no SEI.
+#
+#  Campos de cada item:
+#    nome        obrigatório. Nome do documento como aparece no SEI.
+#    base        fundamento normativo. Deixe "" se não houver.
+#    quem        quem elabora ou fornece o documento.
+#    sei_modelo  número SEI de um documento modelo, para o servidor
+#                copiar. Enquanto estiver vazio, o site mostra
+#                "a definir". Preencha assim que tiver o número.
+#    obs         orientação prática. Aceita uma ou duas frases.
+#    critico     true marca o item com destaque vermelho. Use só
+#                para o que reprova o processo na Procuradoria.
+#
+#  Para acrescentar um documento, copie um bloco "- nome:" inteiro,
+#  respeitando os espaços da indentação, e edite os campos.
+# =============================================================
+
+blocos:
+
+  # -----------------------------------------------------------
+  - id: A
+    titulo: Coordenação do projeto
+    quem: Servidor coordenador, com apoio da coordenação de extensão ou de pesquisa do campus
+    resumo: >-
+      É o bloco que mais atrasa o processo, porque depende de conteúdo técnico
+      que só o coordenador domina. Comece por ele, no mesmo dia em que o fomento
+      for confirmado.
+    itens:
+      - nome: Projeto Básico de Extensão
+        base: Res. CONSUP/IFTO nº 310/2024, art. 6º, I
+        quem: Coordenador do projeto
+        sei_modelo: ""
+        obs: >-
+          Clara descrição do projeto de ensino, pesquisa, extensão, desenvolvimento
+          institucional, científico e tecnológico ou de estímulo à inovação a ser
+          realizado. Não confunda com o Projeto Básico de contratação da fundação,
+          que é outro documento e trata da contratação, não do objeto acadêmico.
+        critico: true
+
+      - nome: Plano de Trabalho
+        base: Res. CONSUP/IFTO nº 310/2024, art. 6º, V
+        quem: Coordenador do projeto
+        sei_modelo: ""
+        obs: >-
+          Precisa conter os nove elementos do inciso V. Falta de qualquer um deles
+          devolve o processo. A lista está na página da Etapa 4.
+        critico: true
+
+      - nome: Estudo Preliminar
+        base: Lei nº 14.133/2021, art. 18, § 1º
+        quem: Coordenador do projeto
+        sei_modelo: ""
+        obs: >-
+          Demonstra a necessidade da contratação e a solução escolhida. Elabore antes
+          do Projeto Básico de contratação, porque este se apoia naquele.
+
+      - nome: Projeto Básico de contratação de fundação de apoio
+        base: Lei nº 14.133/2021, art. 6º, XXV
+        quem: Coordenador do projeto
+        sei_modelo: ""
+        obs: >-
+          Descreve o que a fundação de apoio vai executar, com prazos, valores e
+          forma de medição. É o documento que a Procuradoria lê primeiro.
+
+      - nome: Justificativa para contratação da fundação de apoio
+        base: Lei nº 8.958/1994, art. 1º; Res. CONSUP/IFTO nº 310/2024, art. 4º
+        quem: Coordenador do projeto
+        sei_modelo: ""
+        obs: >-
+          Explique por que o apoio da fundação é indispensável para a execução deste
+          projeto específico. Justificativa genérica é motivo recorrente de devolução.
+
+      - nome: Declaração de finalidade de contratação da fundação de apoio
+        base: Lei nº 8.958/1994, art. 1º
+        quem: Coordenador do projeto
+        sei_modelo: ""
+        obs: >-
+          Declara que o objeto se enquadra nas finalidades legais de apoio a projetos
+          de ensino, pesquisa, extensão, desenvolvimento institucional, científico e
+          tecnológico ou estímulo à inovação.
+
+      - nome: Justificativa da desnecessidade de análise de riscos
+        base: Lei nº 14.133/2021, art. 18, X
+        quem: Coordenador do projeto
+        sei_modelo: ""
+        obs: >-
+          Cabível quando a contratação não apresenta risco relevante. Se houver risco
+          relevante, o correto é elaborar a análise, não justificar a dispensa.
+
+      - nome: Justificativa de mercado
+        base: Lei nº 14.133/2021, art. 23; Res. CONSUP/IFTO nº 310/2024, art. 64
+        quem: Coordenador do projeto, com apoio do setor financeiro
+        sei_modelo: ""
+        obs: >-
+          Realizar, sempre que possível, pesquisa de preços de mercado ou utilizar
+          preços de referência. Registre no processo a metodologia usada.
+
+      - nome: Declaração de composição da equipe executora
+        base: Res. CONSUP/IFTO nº 310/2024, art. 14
+        quem: Coordenador do projeto
+        sei_modelo: ""
+        obs: >-
+          Comprove que ao menos dois terços da equipe são pessoas vinculadas ao IFTO,
+          sem contar os participantes externos vinculados à fundação de apoio. Este é
+          um dos primeiros pontos verificados em auditoria.
+        critico: true
+
+      - nome: Autorização das chefias imediatas e declaração de disponibilidade
+        base: Res. CONSUP/IFTO nº 310/2024, art. 14, § 1º
+        quem: Coordenador e chefias dos membros da equipe
+        sei_modelo: ""
+        obs: >-
+          A participação de docentes e técnico-administrativos depende de autorização
+          da chefia imediata. No caso de docente em dedicação exclusiva, exige-se
+          também a declaração de disponibilidade apresentada pelo próprio servidor.
+
+      - nome: Declaração sobre participação de familiares
+        base: Res. CONSUP/IFTO nº 310/2024, art. 17
+        quem: Coordenador do projeto
+        sei_modelo: ""
+        obs: >-
+          Declare a inexistência de familiares do coordenador na equipe. Havendo, é
+          preciso comprovar processo seletivo isonômico prévio, sem o qual a
+          participação é vedada.
+
+      - nome: Descrição do VRI no plano de trabalho e no projeto básico, ou justificativa de dispensa
+        base: Res. CONSUP/IFTO nº 187/2023, art. 8º; dispensa pelo art. 5º
+        quem: Coordenador do projeto
+        sei_modelo: ""
+        obs: >-
+          Verifique primeiro se o projeto usa bens e serviços do IFTO. Se usar, o Valor
+          de Ressarcimento Institucional entra no plano de trabalho. Se não usar, é
+          preciso juntar a justificativa formal de dispensa. Ver a página do VRI.
+        critico: true
+
+  # -----------------------------------------------------------
+  - id: B
+    titulo: Direção-Geral do campus
+    quem: Diretor-Geral do campus contratante
+    resumo: >-
+      São atos de autoridade. Não dependem de conteúdo técnico, mas dependem de
+      o bloco A estar completo. Encaminhe os quatro juntos, em um único despacho.
+    itens:
+      - nome: Aprovação do Estudo Preliminar
+        base: Lei nº 14.133/2021, art. 18
+        quem: Direção-Geral do campus
+        sei_modelo: ""
+        obs: Despacho de aprovação, referenciando o número SEI do Estudo Preliminar.
+
+      - nome: Aprovação do Projeto Básico
+        base: Lei nº 14.133/2021, art. 6º, XXV
+        quem: Direção-Geral do campus
+        sei_modelo: ""
+        obs: Despacho de aprovação, referenciando o número SEI do Projeto Básico.
+
+      - nome: Autorização para contratação direta
+        base: Lei nº 14.133/2021, art. 72
+        quem: Direção-Geral do campus
+        sei_modelo: ""
+        obs: >-
+          Ato da autoridade competente que autoriza prosseguir na contratação direta.
+          Sem ele o setor financeiro não instrui a dispensa.
+
+      - nome: Documentos de habilitação jurídica do IFTO como contratante
+        base: Lei nº 14.133/2021, arts. 62, I, e 66
+        quem: Direção-Geral do campus
+        sei_modelo: ""
+        obs: >-
+          Ato constitutivo, comprovante de inscrição no CNPJ e documentos do
+          representante que assina, incluindo ato de nomeação ou termo de posse.
+          Atenção, o checklist antigo do IFTO citava a Lei nº 8.666/1993 neste ponto,
+          norma revogada. Use a Lei nº 14.133/2021.
+        critico: true
+
+      - nome: Minuta de portaria de designação do Coordenador Geral do projeto
+        base: Res. CONSUP/IFTO nº 310/2024, art. 52
+        quem: Direção-Geral do campus
+        sei_modelo: ""
+        obs: >-
+          O coordenador promove a execução direta das atividades e responde pela
+          aplicação dos recursos.
+
+      - nome: Minuta de portaria de designação do Fiscal do contrato
+        base: Res. CONSUP/IFTO nº 310/2024, arts. 54 e 55
+        quem: Direção-Geral do campus
+        sei_modelo: ""
+        obs: >-
+          Precisa ser pessoa diferente do coordenador. É requisito de segregação de
+          funções e a ausência dessa portaria é apontamento certo em auditoria.
+        critico: true
+
+  # -----------------------------------------------------------
+  - id: C
+    titulo: Setor financeiro e de contratos do campus
+    quem: Coordenação de administração, licitações e contratos do campus
+    resumo: >-
+      Bloco que converte o projeto em contratação formal. Só começa depois da
+      autorização para contratação direta assinada pela Direção-Geral.
+    itens:
+      - nome: Justificativa para contratação por dispensa de licitação
+        base: Lei nº 14.133/2021, art. 75, XV; Res. CONSUP/IFTO nº 310/2024, art. 5º
+        quem: Setor financeiro do campus
+        sei_modelo: ""
+        obs: >-
+          Fundamento é a dispensa para contratação de fundação de apoio. Deve dialogar
+          com a justificativa de mercado do bloco A.
+        critico: true
+
+      - nome: Parecer de comprovação de habilitação para a execução dos serviços contratados
+        base: Lei nº 14.133/2021, arts. 62 a 70
+        quem: Setor financeiro do campus
+        sei_modelo: ""
+        obs: >-
+          Atesta que a fundação de apoio reúne as condições de habilitação exigidas
+          para executar o objeto.
+
+      - nome: Minuta de contrato com a fundação de apoio
+        base: Res. CONSUP/IFTO nº 310/2024, art. 6º
+        quem: Setor de contratos do campus, com apoio da DREI
+        sei_modelo: ""
+        obs: >-
+          A minuta deve conter clara descrição do projeto, obrigações de cada parte,
+          propriedade intelectual quando couber e o plano de trabalho como anexo.
+
+      - nome: Verificação da regularidade fiscal e trabalhista da fundação
+        base: Lei nº 14.133/2021, arts. 68 e 69
+        quem: Setor financeiro do campus
+        sei_modelo: ""
+        obs: >-
+          Certidões dentro do prazo de validade na data da assinatura, não apenas na
+          data da juntada. Certidão vencida no ato da assinatura invalida a etapa.
+
+      - nome: Consulta aos sistemas de débitos e de sanções administrativas
+        base: Lei nº 14.133/2021, art. 156
+        quem: Setor financeiro do campus
+        sei_modelo: ""
+        obs: >-
+          Consulta a CEIS, CNEP, CADIN e sistemas correlatos, com juntada dos
+          comprovantes datados.
+
+  # -----------------------------------------------------------
+  - id: D
+    titulo: Fundação de apoio
+    quem: Fundação de apoio credenciada, solicitada formalmente pelo campus
+    resumo: >-
+      Solicite este bloco por ofício logo no início. É documentação externa e o
+      tempo de resposta não está sob controle do campus.
+    itens:
+      - nome: Ato de constituição e estatuto social
+        base: Lei nº 8.958/1994, art. 2º; Lei nº 14.133/2021, arts. 66 e 75, XV
+        quem: Fundação de apoio
+        sei_modelo: ""
+        obs: >-
+          Deve comprovar finalidade não lucrativa e objeto estatutário de apoio ao
+          ensino, à pesquisa e à extensão.
+
+      - nome: Documentos do responsável legal da fundação
+        base: Lei nº 14.133/2021, art. 66
+        quem: Fundação de apoio
+        sei_modelo: ""
+        obs: >-
+          Documento de identificação da pessoa que assina o contrato, acompanhado da
+          ata de nomeação, termo de posse ou documento correlato que comprove os
+          poderes de representação.
+
+      - nome: Registro e credenciamento vigentes no MEC e no MCTI
+        base: Lei nº 8.958/1994, art. 2º, III; Decreto nº 7.423/2010, art. 3º; Res. CONSUP/IFTO nº 310/2024, art. 1º, § 2º
+        quem: Fundação de apoio
+        sei_modelo: ""
+        obs: >-
+          Verifique a data de validade. Credenciamento vencido contamina toda a
+          dispensa de licitação e é o erro mais caro deste processo.
+        critico: true
+
+      - nome: Autorização do CONSUP para apoiar o IFTO no exercício corrente
+        base: Res. CONSUP/IFTO nº 310/2024, art. 1º, § 2º
+        quem: Fundação de apoio, com confirmação na base normativa do IFTO
+        sei_modelo: ""
+        obs: >-
+          A autorização é renovada periodicamente. Confirme se a resolução vigente
+          cobre o exercício em que o contrato será assinado.
+        critico: true
+
+      - nome: Proposta com planilha demonstrativa dos custos operacionais
+        base: Res. CONSUP/IFTO nº 310/2024, art. 44
+        quem: Fundação de apoio
+        sei_modelo: ""
+        obs: >-
+          O ressarcimento de custos operacionais deve ser efetivamente demonstrado,
+          com base em metodologia própria, e não pode ser superior a quinze por cento
+          do instrumento pactuado.
+        critico: true
+
+      - nome: Declaração de reputação ético-profissional e de capacidade técnica e financeira
+        base: Lei nº 14.133/2021, art. 75, XV
+        quem: Fundação de apoio
+        sei_modelo: ""
+        obs: >-
+          Requisito expresso da hipótese de dispensa. A declaração deve ser assinada
+          pelo representante legal.
+
+      - nome: Comprovação de regularidade fiscal e trabalhista
+        base: Lei nº 14.133/2021, arts. 68 e 69
+        quem: Fundação de apoio
+        sei_modelo: ""
+        obs: >-
+          Certidões federais, estaduais, municipais, FGTS e trabalhista. Confira as
+          validades antes de encaminhar à Procuradoria.
+
+  # -----------------------------------------------------------
+  - id: E
+    titulo: Reitoria, CONSUP e Procuradoria Federal
+    quem: Reitoria do IFTO, Conselho Superior e Procuradoria Federal junto ao IFTO
+    resumo: >-
+      Etapas fora do campus. Os prazos não são controlados pelo campus, o que torna
+      a antecipação a única variável sob seu domínio.
+    itens:
+      - nome: Análise da Procuradoria Federal junto ao IFTO
+        base: Res. CONSUP/IFTO nº 310/2024, art. 7º; Lei nº 14.133/2021, art. 53, § 4º
+        quem: Procuradoria Federal junto ao IFTO
+        sei_modelo: ""
+        obs: >-
+          Análise obrigatória dos instrumentos jurídicos. Encaminhe apenas com o
+          processo completo, porque devolução por instrução incompleta reinicia a fila.
+        critico: true
+
+      - nome: Apresentação e ratificação do projeto no Conselho Superior
+        base: Res. CONSUP/IFTO nº 310/2024, art. 8º, § 1º
+        quem: Reitoria e CONSUP
+        sei_modelo: ""
+        obs: >-
+          Os projetos aprovados nos órgãos colegiados devem ser apresentados e
+          ratificados no CONSUP até a implementação do COEPE. Verifique o calendário
+          de reuniões, porque ele costuma ser o maior gargalo do cronograma.
+        critico: true
+
+      - nome: Declaração de anuência expressa do Reitor
+        base: Res. CONSUP/IFTO nº 310/2024, art. 12; Lei nº 8.958/1994, art. 1º-B
+        quem: Reitor
+        sei_modelo: ""
+        obs: >-
+          Exigida quando a fundação de apoio for firmar instrumento com terceiro
+          interessado em financiar o projeto. Não se aplica quando o recurso vem por
+          descentralização ao próprio IFTO.
+
+      - nome: Assinatura do contrato e publicação
+        base: Lei nº 14.133/2021, art. 94
+        quem: Autoridade competente e setor de contratos
+        sei_modelo: ""
+        obs: >-
+          Após a assinatura, registre o instrumento no controle de vigências da DREI
+          no mesmo dia útil, para iniciar o acompanhamento de prazos.

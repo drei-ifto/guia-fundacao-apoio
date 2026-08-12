@@ -1,0 +1,8 @@
+{% comment %} Ficha de uma etapa. Uso: {% include ficha.html n=2 %} {% endcomment %}
+{% for e in site.data.etapas %}{% if e.numero == include.n %}
+<dl class="ficha">
+  <div><dt>Responsável</dt><dd>{{ e.responsavel }}</dd></div>
+  <div><dt>Produto desta etapa</dt><dd>{{ e.produto }}</dd></div>
+  <div><dt>Prazo sugerido</dt><dd>{{ e.prazo }}</dd></div>
+</dl>
+{% endif %}{% endfor %}

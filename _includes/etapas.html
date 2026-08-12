@@ -1,0 +1,11 @@
+{% comment %} Trilha de etapas. Uso: {% include etapas.html atual=2 %} {% endcomment %}
+<ol class="trilha-etapas">
+  {% for e in site.data.etapas %}
+  <li class="{% if e.numero == include.atual %}agora{% elsif e.numero < include.atual %}feita{% endif %}">
+    <a href="{{ e.url | relative_url }}" title="{{ e.titulo }}">
+      <span class="bola">{{ e.numero }}</span>
+      <span class="rot">{{ e.titulo }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ol>

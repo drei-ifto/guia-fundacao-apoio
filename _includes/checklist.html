@@ -1,0 +1,38 @@
+{% comment %}
+  Renderiza o checklist a partir de _data/documentos.yml
+  Uso: {% include checklist.html bloco="A" %}  (um bloco)
+       {% include checklist.html %}            (todos)
+{% endcomment %}
+{% for b in site.data.documentos.blocos %}
+  {% if include.bloco == nil or include.bloco == b.id %}
+  <section class="bloco" id="bloco-{{ b.id }}">
+    <div class="bloco-cab">
+      <span class="bloco-id">{{ b.id }}</span>
+      <div>
+        <h3>{{ b.titulo }}</h3>
+        <p class="bloco-quem">{{ b.quem }}</p>
+      </div>
+      <span class="bloco-cont">{{ b.itens | size }} itens</span>
+    </div>
+    {% if b.resumo %}<p class="bloco-resumo">{{ b.resumo }}</p>{% endif %}
+    <ol class="docs">
+      {% for it in b.itens %}
+      <li class="doc {% if it.critico %}doc-critico{% endif %}">
+        <label class="doc-cab">
+          <input type="checkbox" class="ck" data-id="{{ b.id }}-{{ forloop.index }}">
+          <span class="doc-nome">{{ it.nome }}{% if it.critico %} <span class="selo">reprova o processo</span>{% endif %}</span>
+        </label>
+        <div class="doc-meta">
+          {% if it.base != "" %}<span class="meta base">{{ it.base }}</span>{% endif %}
+          {% if it.quem %}<span class="meta">{{ it.quem }}</span>{% endif %}
+          <span class="meta modelo">Modelo SEI:
+            {% if it.sei_modelo and it.sei_modelo != "" %}<b>{{ it.sei_modelo }}</b>{% else %}<i>a definir</i>{% endif %}
+          </span>
+        </div>
+        {% if it.obs %}<p class="doc-obs">{{ it.obs }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+{% endfor %}

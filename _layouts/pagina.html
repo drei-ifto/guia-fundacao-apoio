@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title and page.url != "/" %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.description | default: site.description }}">
+<link rel="stylesheet" href="{{ '/assets/css/estilo.css' | relative_url }}">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo-int">
+    <button class="menu-btn" id="menu-btn" aria-label="Abrir o menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="topo-txt">
+      <span class="orgao">{{ site.orgao }} · {{ site.unidade }}</span>
+      <a class="titulo" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    </div>
+    <div class="topo-acao">
+      <span class="versao">v{{ site.versao }}</span>
+    </div>
+  </div>
+</header>
+
+<div class="corpo">
+
+  <aside class="lateral" id="lateral">
+    <div class="busca">
+      <label class="sr" for="busca">Buscar no guia</label>
+      <input type="search" id="busca" placeholder="Buscar no guia" autocomplete="off">
+      <ul id="busca-res" class="busca-res" hidden></ul>
+    </div>
+    <nav aria-label="Sumário do guia">
+      <ul class="nav">
+        {% for grupo in site.data.nav %}
+          {% if grupo.itens %}
+            <li class="grupo">
+              <button class="grupo-tit" aria-expanded="false">{{ grupo.titulo }}<span class="seta"></span></button>
+              <ul class="sub">
+                {% for it in grupo.itens %}
+                  {% assign u = it.url | relative_url %}
+                  <li><a href="{{ u }}" {% if page.url == it.url %}class="ativo" aria-current="page"{% endif %}>{{ it.titulo }}</a></li>
+                {% endfor %}
+              </ul>
+            </li>
+          {% else %}
+            {% assign u = grupo.url | relative_url %}
+            <li><a class="raiz {% if page.url == grupo.url %}ativo{% endif %}" href="{{ u }}" {% if page.url == grupo.url %}aria-current="page"{% endif %}>{{ grupo.titulo }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
+  </aside>
+
+  <main id="conteudo" class="conteudo">
+    {% if page.url != "/" %}
+    <nav class="trilha" aria-label="Você está aqui">
+      <a href="{{ '/' | relative_url }}">Início</a>
+      {% if page.secao %}<span>›</span><span>{{ page.secao }}</span>{% endif %}
+      <span>›</span><span>{{ page.title }}</span>
+    </nav>
+    {% endif %}
+
+    <article class="artigo">
+      {% if page.url != "/" %}<h1>{{ page.title }}</h1>{% endif %}
+      {% if page.resumo %}<p class="chamada">{{ page.resumo }}</p>{% endif %}
+      {{ content }}
+    </article>
+
+    {% include paginacao.html %}
+  </main>
+
+</div>
+
+<footer class="rodape">
+  <div class="rodape-int">
+    <div>
+      <strong>{{ site.setor }} ({{ site.sigla_setor }})</strong><br>
+      {{ site.unidade }} · {{ site.orgao }}<br>
+      <a href="mailto:{{ site.email_setor }}">{{ site.email_setor }}</a>
+    </div>
+    <div>
+      <strong>Sistemas</strong><br>
+      <a href="{{ site.sistemas.suap }}">SUAP</a> ·
+      <a href="{{ site.sistemas.sei }}">SEI</a> ·
+      <a href="{{ site.sistemas.portal_drei }}">Portal da DREI</a>
+    </div>
+    <div>
+      <strong>Sobre este guia</strong><br>
+      Versão {{ site.versao }} · revisão {{ site.ultima_revisao }}<br>
+      <a href="{{ '/documentacao/referencia/como-editar/' | relative_url }}">Como editar este guia</a>
+    </div>
+  </div>
+  <div class="rodape-nota">
+    Em caso de divergência entre este guia e a norma citada, prevalece a norma.
+    Este material não substitui a manifestação da Procuradoria Federal junto ao IFTO.
+  </div>
+</footer>
+
+<script src="{{ '/assets/js/guia.js' | relative_url }}"></script>
+</body>
+</html>
